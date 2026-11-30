@@ -515,6 +515,23 @@
     .mono { font-family: monospace; font-size: 0.82rem; word-break: break-all; }
     .muted { color: #9a9a9a; }
     .small { font-size: 0.8rem; }
+
+    /* CALENDAR (VIP RESULTS) */
+    .cal-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .cal-tab { background: #1a1a1a; border: 1px solid #2a2a2a; color: #aaa; padding: 8px 16px; cursor: pointer; font-weight: 600; text-transform: uppercase; font-size: 0.85rem; }
+    .cal-tab.active { background: #ef1b2d; border-color: #ef1b2d; color: #fff; }
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .cal-month-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; }
+    .cal-nav-btn { background: #222; border: none; color: #fff; padding: 8px 12px; cursor: pointer; }
+    .cal-nav-btn:hover { background: #ef1b2d; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .cal-day-name { font-size: 0.75rem; color: #666; font-weight: 700; text-transform: uppercase; padding-bottom: 8px; }
+    .cal-day { background: #1a1a1a; padding: 10px 0; font-size: 0.8rem; font-weight: 700; border: 1px solid transparent; cursor: pointer; transition: 0.1s; }
+    .cal-day.empty { background: transparent; cursor: default; }
+    .cal-day:hover:not(.empty) { background: #2a2a2a; }
+    .cal-day.win { background: rgba(47,191,113,0.15); border-color: #2cd07e; color: #2cd07e; }
+    .cal-day.loss { background: rgba(239,27,45,0.15); border-color: #ef1b2d; color: #ff6767; }
+    .cal-day.void { background: rgba(47,125,216,0.15); border-color: #2f7dd8; color: #5aa8f0; }
   </style>
 </head>
 <body>
@@ -530,10 +547,16 @@
         <i class="fa-solid fa-user-shield"></i> Admin <i class="fa-solid fa-chevron-down"></i>
       </button>
       <div class="dropdown-content" id="dropdownContent">
-        <a class="dropdown-item" data-section="tickets"><i class="fa-solid fa-ticket"></i> Tickets</a>
-        <a class="dropdown-item" data-section="buyers"><i class="fa-solid fa-users"></i> Buyers</a>
-        <a class="dropdown-item" data-section="sms"><i class="fa-solid fa-comment-sms"></i> SMS Queue</a>
-        <a class="dropdown-item" data-section="settings"><i class="fa-solid fa-gear"></i> Settings</a>
+        <a class="dropdown-item" data-section="vipTickets"><i class="fa-solid fa-star"></i> VIP Tickets</a>
+        <a class="dropdown-item" data-section="vipResults"><i class="fa-solid fa-calendar-days"></i> VIP Results</a>
+        <a class="dropdown-item" data-section="vipBuyers"><i class="fa-solid fa-crown"></i> VIP Buyers</a>
+        <a class="dropdown-item" data-section="vipSettings"><i class="fa-solid fa-sliders"></i> VIP Settings</a>
+        <hr style="border:none;border-top:1px solid #333;margin:4px 0;">
+        <a class="dropdown-item" data-section="tickets"><i class="fa-solid fa-ticket"></i> Old Pass Tickets</a>
+        <a class="dropdown-item" data-section="buyers"><i class="fa-solid fa-users"></i> Old Pass Buyers</a>
+        <a class="dropdown-item" data-section="sms"><i class="fa-solid fa-comment-sms"></i> Old SMS Queue</a>
+        <a class="dropdown-item" data-section="settings"><i class="fa-solid fa-gear"></i> Old Settings</a>
+        <hr style="border:none;border-top:1px solid #333;margin:4px 0;">
         <a class="dropdown-item" data-section="bookmakers"><i class="fa-solid fa-book"></i> Bookmakers</a>
         <a class="dropdown-item" data-section="teams"><i class="fa-solid fa-shield-halved"></i> Team Logos</a>
         <a class="dropdown-item" id="logoutBtn"><i class="fa-solid fa-sign-out-alt"></i> Log out</a>
@@ -602,10 +625,222 @@
     <!-- ADMIN DASHBOARD -->
     <div id="adminDashboard" class="hidden">
 
-      <!-- TICKETS -->
-      <section id="ticketsSection" class="section">
+      <!-- ======================== VIP TICKETS ======================== -->
+      <section id="vipTicketsSection" class="section hidden">
         <div class="section-header">
-          <i class="fa-solid fa-ticket"></i> Tickets
+          <i class="fa-solid fa-star"></i> VIP Tickets
+        </div>
+
+        <div class="card">
+          <h3 id="vipTicketFormTitle">Create VIP Ticket</h3>
+          <form id="vipTicketForm">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Group Code</label>
+                <select id="vipTicketGroup" required>
+                  <option value="odd2">Odd 2 (Max 3 matches)</option>
+                  <option value="odd3">Odd 3 (Max 4 matches)</option>
+                  <option value="odd5">Odd 5 (Max 5 matches)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Ticket Date</label>
+                <input type="date" id="vipTicketDate" required style="color:#fff;">
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Sport</label>
+                <select id="vipTicketSport" required>
+                  <option value="football">Football</option>
+                  <option value="basketball">Basketball</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Total Odds (auto)</label>
+                <input type="text" id="vipTotalOddsPreview" readonly value="1.00" style="color:#2cd07e;font-weight:700;">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Matches</label>
+              <div id="vipLegsContainer"></div>
+              <button type="button" class="table-builder-btn" id="vipAddLegBtn">
+                <i class="fa-solid fa-plus"></i> Add Match
+              </button>
+            </div>
+
+            <div class="form-group">
+              <label>Bookmaker Codes (optional)</label>
+              <div id="vipCodesContainer">
+                <p class="muted small">Loading bookmakers...</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="inline-check">
+                <input type="checkbox" id="vipTicketPublished" checked> Published
+              </label>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="submit" class="btn" id="vipSaveTicketBtn">
+                <i class="fa-solid fa-save"></i> Save VIP Ticket
+              </button>
+              <button type="button" class="btn btn-outline hidden" id="vipCancelEditBtn">
+                Cancel
+              </button>
+            </div>
+          </form>
+          <div id="vipTicketAlert" class="alert hidden"></div>
+        </div>
+
+        <div class="section-header" style="font-size:1.4rem;">
+          <i class="fa-solid fa-list"></i> Existing VIP Tickets
+        </div>
+        <div id="vipTicketsListContainer">
+          <div class="skeleton" style="height:100px;"></div>
+        </div>
+      </section>
+
+      <!-- ======================== VIP RESULTS ======================== -->
+      <section id="vipResultsSection" class="section hidden">
+        <div class="section-header">
+          <i class="fa-solid fa-calendar-days"></i> VIP Monthly Results
+        </div>
+        <div class="card">
+          <p class="muted small" style="margin-bottom:16px;">Tap a day to cycle: Blank -> WIN -> LOSS -> VOID. Click Save to apply changes.</p>
+          
+          <div class="cal-tabs">
+            <button type="button" class="cal-tab active" data-group="odd2">Odd 2</button>
+            <button type="button" class="cal-tab" data-group="odd3">Odd 3</button>
+            <button type="button" class="cal-tab" data-group="odd5">Odd 5</button>
+          </div>
+
+          <div class="cal-header">
+            <button type="button" class="cal-nav-btn" id="vipCalPrev"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="cal-month-title" id="vipCalMonth">Loading...</div>
+            <button type="button" class="cal-nav-btn" id="vipCalNext"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+
+          <div class="cal-grid" id="vipCalGrid"></div>
+          
+          <div style="display:flex;justify-content:flex-end;margin-top:16px;">
+            <button type="button" class="btn btn-green" id="vipSaveResultsBtn"><i class="fa-solid fa-save"></i> Save Changes</button>
+          </div>
+          <div id="vipResultsAlert" class="alert hidden"></div>
+        </div>
+      </section>
+
+      <!-- ======================== VIP BUYERS ======================== -->
+      <section id="vipBuyersSection" class="section hidden">
+        <div class="section-header">
+          <i class="fa-solid fa-crown"></i> VIP Buyers & Passes
+        </div>
+
+        <div class="card">
+          <h3>Grant Manual VIP Pass</h3>
+          <form id="vipGrantForm">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="vipGrantPhone" placeholder="0772123456" required>
+              </div>
+              <div class="form-group">
+                <label>Package</label>
+                <select id="vipGrantPackage" required>
+                  <option value="odd2">Odd 2 (30 days)</option>
+                  <option value="odd3">Odd 3 (30 days)</option>
+                  <option value="odd5">Odd 5 (30 days)</option>
+                  <option value="daily">All Access Daily (24 hours)</option>
+                  <option value="monthly">All Access Monthly (30 days)</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-green" style="width:100%;">
+              <i class="fa-solid fa-check"></i> Grant VIP Pass
+            </button>
+          </form>
+          <div id="vipGrantAlert" class="alert hidden"></div>
+          <div id="vipGrantLinkBox" class="hidden" style="margin-top:8px;">
+            <p class="muted small">VIP Link (also SMS-queued to buyer):</p>
+            <p class="mono" id="vipGrantLink" style="word-break:break-all;color:#2cd07e;"></p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="vipBuyerSearch" placeholder="Search phone...">
+          <select id="vipBuyerStatus">
+            <option value="">All statuses</option>
+            <option value="paid">Paid</option>
+            <option value="pending">Pending</option>
+            <option value="failed">Failed</option>
+          </select>
+          <button type="button" class="btn btn-sm" id="vipBuyerRefreshBtn">
+            <i class="fa-solid fa-rotate"></i> Refresh
+          </button>
+        </div>
+
+        <div id="vipBuyersListContainer">
+          <div class="skeleton" style="height:100px;"></div>
+        </div>
+      </section>
+
+      <!-- ======================== VIP SETTINGS ======================== -->
+      <section id="vipSettingsSection" class="section hidden">
+        <div class="section-header">
+          <i class="fa-solid fa-sliders"></i> VIP Settings
+        </div>
+        <div class="card">
+          <form id="vipSettingsForm">
+            <h3 style="margin-bottom:16px;">Package Prices (UGX)</h3>
+            <div class="grid-3">
+              <div class="form-group">
+                <label>Odd 2 (30 days)</label>
+                <input type="number" id="setPriceOdd2" required>
+              </div>
+              <div class="form-group">
+                <label>Odd 3 (30 days)</label>
+                <input type="number" id="setPriceOdd3" required>
+              </div>
+              <div class="form-group">
+                <label>Odd 5 (30 days)</label>
+                <input type="number" id="setPriceOdd5" required>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>All Access Daily (24 hours)</label>
+                <input type="number" id="setPriceDaily" required>
+              </div>
+              <div class="form-group">
+                <label>All Access Monthly (30 days)</label>
+                <input type="number" id="setPriceMonthly" required>
+              </div>
+            </div>
+
+            <h3 style="margin:24px 0 16px;border-top:1px solid #333;padding-top:16px;">SMS & Display</h3>
+            <div class="form-group">
+              <label>SMS Template (must contain {link})</label>
+              <textarea id="setVipSmsTemplate" rows="3" required></textarea>
+              <p class="muted small" style="margin-top:6px;">Placeholders: <span class="mono">{link}</span> <span class="mono">{duration}</span></p>
+            </div>
+            <div class="form-group">
+              <label>Disclaimer (max 300 chars)</label>
+              <textarea id="setVipDisclaimer" rows="2" required></textarea>
+            </div>
+            <button type="submit" class="btn" id="vipSaveSettingsBtn">
+              <i class="fa-solid fa-save"></i> Save VIP Settings
+            </button>
+          </form>
+          <div id="vipSettingsAlert" class="alert hidden"></div>
+        </div>
+      </section>
+
+      <!-- ======================== OLD PASS TICKETS ======================== -->
+      <section id="ticketsSection" class="section hidden">
+        <div class="section-header">
+          <i class="fa-solid fa-ticket"></i> Old Pass Tickets
         </div>
 
         <div class="card">
@@ -666,10 +901,10 @@
         </div>
       </section>
 
-      <!-- BUYERS -->
+      <!-- ======================== OLD PASS BUYERS ======================== -->
       <section id="buyersSection" class="section hidden">
         <div class="section-header">
-          <i class="fa-solid fa-users"></i> Buyers & Passes
+          <i class="fa-solid fa-users"></i> Old Pass Buyers
         </div>
 
         <div class="grid-2" style="margin-bottom:20px;">
@@ -744,10 +979,10 @@
         </div>
       </section>
 
-      <!-- SMS QUEUE -->
+      <!-- ======================== OLD SMS QUEUE ======================== -->
       <section id="smsSection" class="section hidden">
         <div class="section-header">
-          <i class="fa-solid fa-comment-sms"></i> SMS Queue
+          <i class="fa-solid fa-comment-sms"></i> Old SMS Queue
           <div class="header-actions">
             <button class="btn btn-sm" id="smsSendAllBtn">
               <i class="fa-solid fa-paper-plane"></i> Send Now
@@ -763,10 +998,10 @@
         </div>
       </section>
 
-      <!-- SETTINGS -->
+      <!-- ======================== OLD SETTINGS ======================== -->
       <section id="settingsSection" class="section hidden">
         <div class="section-header">
-          <i class="fa-solid fa-gear"></i> Global Settings
+          <i class="fa-solid fa-gear"></i> Old Pass Settings
         </div>
         <div class="card">
           <form id="settingsForm">
@@ -787,7 +1022,6 @@
             <div class="form-group">
               <label>SMS Template (must contain {link}, max 300 chars)</label>
               <textarea id="setSmsTemplate" rows="3" required></textarea>
-              <p class="muted small" style="margin-top:6px;">Placeholders: <span class="mono">{link}</span> <span class="mono">{hours}</span></p>
             </div>
             <div class="form-group">
               <label>Disclaimer (max 300 chars)</label>
@@ -801,7 +1035,7 @@
         </div>
       </section>
 
-      <!-- BOOKMAKERS -->
+      <!-- ======================== BOOKMAKERS ======================== -->
       <section id="bookmakersSection" class="section hidden">
         <div class="section-header">
           <i class="fa-solid fa-book"></i> Bookmakers
@@ -837,7 +1071,7 @@
         </div>
       </section>
 
-      <!-- TEAMS -->
+      <!-- ======================== TEAMS ======================== -->
       <section id="teamsSection" class="section hidden">
         <div class="section-header">
           <i class="fa-solid fa-shield-halved"></i> Team Logos
@@ -915,17 +1149,29 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
 
-    // Worker base path (pathname.replace(/^\/api\/pass/, '') is what the Worker matches against)
-    const API = '/api/pass';
+    const API_PASS = '/api/pass';
+    const API_VIP = '/api/vip';
 
     // ============ STATE ============
     let currentUser = null;
     let bookmakersCache = [];
+    let currentSection = 'vipTickets';
+
+    // VIP Tickets State
+    let vipEditingTicketId = null;
+    let vipLegs = [];
+    let vipCodes = {};
+
+    // VIP Results State
+    let vipCalGroup = 'odd2';
+    let vipCalDate = new Date();
+    let vipCalData = {};
+    let vipCalChanges = {};
+
+    // Old Pass Tickets State
     let editingTicketId = null;
-    let editingBookmakerId = null;
-    let legs = []; // { home, away, pick, odds }
-    let codes = {}; // { bookmakerId: 'code' }
-    let currentSection = 'tickets';
+    let legs = [];
+    let codes = {};
 
     // ============ DOM REFS ============
     const $ = (id) => document.getElementById(id);
@@ -944,11 +1190,6 @@
     function esc(s) {
       return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
-    function fmtDate(ms) {
-      if (!ms) return '—';
-      const d = new Date(ms);
-      return d.toLocaleString(undefined, { year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' });
-    }
     function fmtShortDate(ms) {
       if (!ms) return '—';
       return new Date(ms).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: '2-digit' });
@@ -966,23 +1207,23 @@
     }
 
     // ============ API ============
-    async function api(path, options = {}) {
+    async function api(base, path, options = {}) {
       if (!currentUser) throw new Error('Not authenticated');
       const token = await currentUser.getIdToken();
       const headers = Object.assign({}, options.headers || {}, { 'Authorization': 'Bearer ' + token });
-      const res = await fetch(API + path, Object.assign({}, options, { headers }));
+      const res = await fetch(base + path, Object.assign({}, options, { headers }));
       return res;
     }
 
-    async function apiJson(path, options = {}) {
-      const res = await api(path, options);
+    async function apiJson(base, path, options = {}) {
+      const res = await api(base, path, options);
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || ('Request failed (' + res.status + ')'));
       return data;
     }
 
-    async function apiJsonBody(path, method, body) {
-      return apiJson(path, {
+    async function apiJsonBody(base, path, method, body) {
+      return apiJson(base, path, {
         method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body || {})
@@ -1046,15 +1287,14 @@
     logoutBtn.addEventListener('click', async () => { await signOut(auth); });
     $('unauthLogoutBtn').addEventListener('click', async () => { await signOut(auth); });
 
-    // Admin check: call GET /admin/tickets. 200 -> admin; 403 -> unauthorized
+    // Admin check: call GET /admin/tickets on the VIP API. 200 -> admin; 403 -> unauthorized
     async function checkAdminAndRoute() {
       try {
-        const res = await api('/admin/tickets');
+        const res = await api(API_VIP, '/admin/tickets');
         if (res.ok) {
           adminDropdown.style.display = 'flex';
           unauthorizedCard.classList.add('hidden');
           adminDashboard.classList.remove('hidden');
-          // Load default section
           await showSection(currentSection);
         } else if (res.status === 403) {
           adminDashboard.classList.add('hidden');
@@ -1103,10 +1343,20 @@
     // ============ SECTION ROUTING ============
     function showSection(name) {
       currentSection = name;
-      ['tickets', 'buyers', 'sms', 'settings', 'bookmakers', 'teams'].forEach(s => {
+      const sections = [
+        'vipTickets', 'vipResults', 'vipBuyers', 'vipSettings',
+        'tickets', 'buyers', 'sms', 'settings',
+        'bookmakers', 'teams'
+      ];
+      sections.forEach(s => {
         $(s + 'Section').classList.add('hidden');
       });
       $(name + 'Section').classList.remove('hidden');
+      
+      if (name === 'vipTickets') loadVipTickets();
+      if (name === 'vipResults') loadVipResults();
+      if (name === 'vipBuyers') loadVipBuyers();
+      if (name === 'vipSettings') loadVipSettings();
       if (name === 'tickets') loadTickets();
       if (name === 'buyers') loadBuyers();
       if (name === 'sms') loadSms();
@@ -1115,7 +1365,523 @@
       if (name === 'teams') loadTeamSearch('');
     }
 
-    // ============ TICKETS ============
+    // =====================================================================
+    // ======================== VIP TICKETS ================================
+    // =====================================================================
+    function resetVipTicketForm() {
+      vipEditingTicketId = null;
+      $('vipTicketFormTitle').textContent = 'Create VIP Ticket';
+      $('vipSaveTicketBtn').innerHTML = '<i class="fa-solid fa-save"></i> Save VIP Ticket';
+      $('vipCancelEditBtn').classList.add('hidden');
+      vipLegs = [{ home: '', away: '', pick: '', odds: '' }];
+      vipCodes = {};
+      renderVipLegs();
+      renderVipCodes();
+      $('vipTicketGroup').value = 'odd2';
+      $('vipTicketSport').value = 'football';
+      $('vipTicketDate').value = new Date().toISOString().split('T')[0];
+      $('vipTicketPublished').checked = true;
+      updateVipTotalOddsPreview();
+      checkVipLegLimit();
+    }
+
+    function checkVipLegLimit() {
+      const group = $('vipTicketGroup').value;
+      const max = group === 'odd2' ? 3 : group === 'odd3' ? 4 : 5;
+      $('vipAddLegBtn').disabled = vipLegs.length >= max;
+      $('vipAddLegBtn').style.opacity = vipLegs.length >= max ? '0.5' : '1';
+    }
+
+    function renderVipLegs() {
+      const el = $('vipLegsContainer');
+      el.innerHTML = vipLegs.map((l, i) => `
+        <div class="leg-row" data-idx="${i}">
+          <input type="text" placeholder="Home team" value="${esc(l.home)}" data-k="home">
+          <input type="text" placeholder="Away team" value="${esc(l.away)}" data-k="away">
+          <input type="text" placeholder="Pick" value="${esc(l.pick)}" data-k="pick">
+          <input type="number" step="0.01" placeholder="Odds" value="${esc(l.odds)}" data-k="odds">
+          <button type="button" class="leg-remove" data-remove="${i}" title="Remove leg">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      `).join('');
+      el.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const idx = Number(e.target.closest('.leg-row').dataset.idx);
+          const k = e.target.dataset.k;
+          vipLegs[idx][k] = e.target.value;
+          if (k === 'odds') updateVipTotalOddsPreview();
+        });
+      });
+      el.querySelectorAll('[data-remove]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.remove);
+          if (vipLegs.length <= 1) return;
+          vipLegs.splice(idx, 1);
+          renderVipLegs();
+          updateVipTotalOddsPreview();
+          checkVipLegLimit();
+        });
+      });
+      checkVipLegLimit();
+    }
+
+    function renderVipCodes() {
+      const el = $('vipCodesContainer');
+      if (!bookmakersCache.length) {
+        el.innerHTML = '<p class="muted small">No bookmakers yet. Add some in the Bookmakers section first.</p>';
+        return;
+      }
+      el.innerHTML = bookmakersCache.map(bm => `
+        <div class="code-row">
+          <span class="muted small">${esc(bm.name)}</span>
+          <input type="text" placeholder="Code" data-bmid="${bm.id}" value="${esc(vipCodes[bm.id] || vipCodes[String(bm.id)] || '')}">
+        </div>
+      `).join('');
+      el.querySelectorAll('input[data-bmid]').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const bmId = e.target.dataset.bmid;
+          const val = e.target.value.trim();
+          if (val) vipCodes[bmId] = val;
+          else delete vipCodes[bmId];
+        });
+      });
+    }
+
+    function updateVipTotalOddsPreview() {
+      const total = Math.round(vipLegs.reduce((p, l) => p * (Number(l.odds) || 1), 1) * 100) / 100;
+      $('vipTotalOddsPreview').value = total.toFixed(2);
+    }
+
+    $('vipAddLegBtn').addEventListener('click', () => {
+      vipLegs.push({ home: '', away: '', pick: '', odds: '' });
+      renderVipLegs();
+      updateVipTotalOddsPreview();
+    });
+
+    $('vipCancelEditBtn').addEventListener('click', () => resetVipTicketForm());
+    $('vipTicketGroup').addEventListener('change', () => checkVipLegLimit());
+
+    $('vipTicketForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const group_code = $('vipTicketGroup').value;
+      const sport = $('vipTicketSport').value;
+      const ticket_date = $('vipTicketDate').value;
+      
+      const cleanedLegs = vipLegs.map(l => ({
+        home: String(l.home).trim(),
+        away: String(l.away).trim(),
+        pick: String(l.pick).trim(),
+        odds: Number(l.odds)
+      }));
+      
+      const max = group_code === 'odd2' ? 3 : group_code === 'odd3' ? 4 : 5;
+      if (cleanedLegs.length > max) {
+        return flashAlert($('vipTicketAlert'), `Group ${group_code} allows max ${max} matches.`, 'error');
+      }
+
+      const valid = cleanedLegs.length > 0 && cleanedLegs.every(l => l.home && l.away && l.pick && l.odds > 1);
+      if (!valid) return flashAlert($('vipTicketAlert'), 'Each match needs home, away, pick, and odds > 1.', 'error');
+
+      const payload = {
+        group_code,
+        sport,
+        ticket_date,
+        matches: cleanedLegs,
+        booking_codes: vipCodes,
+        published: $('vipTicketPublished').checked
+      };
+
+      try {
+        $('vipSaveTicketBtn').disabled = true;
+        if (vipEditingTicketId) {
+          await apiJsonBody(API_VIP, '/admin/tickets/' + vipEditingTicketId, 'PUT', payload);
+          flashAlert($('vipTicketAlert'), 'VIP Ticket updated.', 'success');
+        } else {
+          await apiJsonBody(API_VIP, '/admin/tickets', 'POST', payload);
+          flashAlert($('vipTicketAlert'), 'VIP Ticket created.', 'success');
+        }
+        resetVipTicketForm();
+        await loadVipTickets();
+      } catch (err) {
+        flashAlert($('vipTicketAlert'), err.message, 'error');
+      } finally {
+        $('vipSaveTicketBtn').disabled = false;
+      }
+    });
+
+    async function loadVipTickets() {
+      const el = $('vipTicketsListContainer');
+      el.innerHTML = '<div class="skeleton" style="height:120px;"></div>';
+      try {
+        if (!bookmakersCache.length) {
+          try {
+            const bm = await apiJson(API_VIP, '/admin/bookmakers');
+            bookmakersCache = bm.bookmakers || [];
+          } catch (_) {}
+          if (!vipEditingTicketId) { renderVipLegs(); renderVipCodes(); }
+        }
+        const data = await apiJson(API_VIP, '/admin/tickets');
+        const tickets = data.tickets || [];
+        if (!tickets.length) {
+          el.innerHTML = '<p class="muted">No VIP tickets yet.</p>';
+          return;
+        }
+        el.innerHTML = `
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th><th>Date</th><th>Group</th><th>Sport</th><th>Matches</th><th>Total</th>
+                  <th>Codes</th><th>Published</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tickets.map(t => renderVipTicketRow(t)).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        el.querySelectorAll('[data-vip-edit]').forEach(btn => {
+          btn.addEventListener('click', () => editVipTicket(Number(btn.dataset.vipEdit)));
+        });
+        el.querySelectorAll('[data-vip-del]').forEach(btn => {
+          btn.addEventListener('click', () => deleteVipTicket(Number(btn.dataset.vipDel)));
+        });
+      } catch (err) {
+        el.innerHTML = '<p class="alert alert-error">' + esc(err.message) + '</p>';
+      }
+    }
+
+    function renderVipTicketRow(t) {
+      const matchHtml = (t.matches || []).map(l => `
+        <div class="small">${esc(l.home)} vs ${esc(l.away)} <span class="muted">·</span> ${esc(l.pick)} @ ${esc(l.odds)}</div>
+      `).join('');
+      const codeEntries = Object.entries(t.booking_codes || {});
+      const codesHtml = codeEntries.length
+        ? codeEntries.map(([k, v]) => `<span class="code-chip" title="Bookmaker ID ${esc(k)}">${esc(v)}</span>`).join('')
+        : '<span class="muted small">—</span>';
+      return `
+        <tr>
+          <td class="mono">${esc(t.id)}</td>
+          <td class="small">${esc(t.ticket_date)}</td>
+          <td><span class="pill pill-yellow">${esc(t.group_code)}</span></td>
+          <td>${esc(t.sport)}</td>
+          <td style="min-width:200px;">${matchHtml}</td>
+          <td><strong>${esc(t.total_odds)}</strong></td>
+          <td>${codesHtml}</td>
+          <td>${t.published ? '<span class="pill pill-green">Yes</span>' : '<span class="pill pill-gray">No</span>'}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-sm btn-outline" data-vip-edit="${t.id}"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn btn-sm btn-red" data-vip-del="${t.id}"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      `;
+    }
+
+    function editVipTicket(id) {
+      apiJson(API_VIP, '/admin/tickets').then(data => {
+        const ticket = (data.tickets || []).find(x => x.id === id);
+        if (!ticket) return;
+        vipEditingTicketId = id;
+        $('vipTicketFormTitle').textContent = 'Edit VIP Ticket #' + id;
+        $('vipSaveTicketBtn').innerHTML = '<i class="fa-solid fa-save"></i> Update VIP Ticket';
+        $('vipCancelEditBtn').classList.remove('hidden');
+        $('vipTicketGroup').value = ticket.group_code;
+        $('vipTicketSport').value = ticket.sport;
+        $('vipTicketDate').value = ticket.ticket_date;
+        $('vipTicketPublished').checked = !!ticket.published;
+        
+        vipLegs = ticket.matches.map(l => ({ home: l.home, away: l.away, pick: l.pick, odds: String(l.odds) }));
+        vipCodes = {};
+        Object.entries(ticket.booking_codes || {}).forEach(([k, v]) => { vipCodes[k] = v; });
+        
+        renderVipLegs();
+        renderVipCodes();
+        updateVipTotalOddsPreview();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }).catch(err => flashAlert($('vipTicketAlert'), err.message, 'error'));
+    }
+
+    async function deleteVipTicket(id) {
+      if (!confirm('Delete VIP ticket #' + id + '?')) return;
+      try {
+        await apiJson(API_VIP, '/admin/tickets/' + id, { method: 'DELETE' });
+        flashAlert($('vipTicketAlert'), 'VIP Ticket deleted.', 'success');
+        await loadVipTickets();
+      } catch (err) {
+        flashAlert($('vipTicketAlert'), err.message, 'error');
+      }
+    }
+
+    // =====================================================================
+    // ======================== VIP RESULTS ================================
+    // =====================================================================
+    function loadVipResults() {
+      $('vipCalDateDisplay'); // Just to confirm it exists
+      renderVipCalendar();
+    }
+
+    document.querySelectorAll('#vipResultsSection .cal-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#vipResultsSection .cal-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        vipCalGroup = btn.dataset.group;
+        vipCalChanges = {}; // clear pending changes on group switch
+        renderVipCalendar();
+      });
+    });
+
+    $('vipCalPrev').addEventListener('click', () => {
+      vipCalDate.setMonth(vipCalDate.getMonth() - 1);
+      vipCalChanges = {};
+      renderVipCalendar();
+    });
+    $('vipCalNext').addEventListener('click', () => {
+      vipCalDate.setMonth(vipCalDate.getMonth() + 1);
+      vipCalChanges = {};
+      renderVipCalendar();
+    });
+
+    async function renderVipCalendar() {
+      const grid = $('vipCalGrid');
+      grid.innerHTML = '<div class="skeleton" style="height:200px;grid-column:1/-1;"></div>';
+      
+      const y = vipCalDate.getFullYear();
+      const m = String(vipCalDate.getMonth() + 1).padStart(2, '0');
+      const monthStr = `${y}-${m}`;
+      
+      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      $('vipCalMonth').textContent = `${monthNames[vipCalDate.getMonth()]} ${y}`;
+
+      try {
+        const res = await apiJson(API_VIP, `/admin/results?group_code=${vipCalGroup}&month=${monthStr}`);
+        vipCalData = res.days || {};
+        
+        const firstDay = new Date(y, m - 1, 1).getDay();
+        const daysInMonth = new Date(y, m, 0).getDate();
+        
+        let html = '';
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        dayNames.forEach(d => html += `<div class="cal-day-name">${d}</div>`);
+        
+        for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
+        
+        for (let i = 1; i <= daysInMonth; i++) {
+          const dayStr = String(i).padStart(2, '0');
+          const dateStr = `${y}-${m}-${dayStr}`;
+          const status = vipCalChanges[dateStr] !== undefined ? vipCalChanges[dateStr] : (vipCalData[dateStr] || 'blank');
+          
+          let cls = 'cal-day';
+          if (status === 'win') cls += ' win';
+          else if (status === 'loss') cls += ' loss';
+          else if (status === 'void') cls += ' void';
+          
+          html += `<div class="${cls}" data-date="${dateStr}" data-status="${status}">${i}</div>`;
+        }
+        
+        grid.innerHTML = html;
+        
+        grid.querySelectorAll('.cal-day:not(.empty)').forEach(cell => {
+          cell.addEventListener('click', () => {
+            const date = cell.dataset.date;
+            let current = cell.dataset.status;
+            let next = 'win';
+            if (current === 'win') next = 'loss';
+            else if (current === 'loss') next = 'void';
+            else if (current === 'void') next = 'blank';
+            
+            cell.dataset.status = next;
+            vipCalChanges[date] = next;
+            
+            cell.className = 'cal-day';
+            if (next === 'win') cell.classList.add('win');
+            else if (next === 'loss') cell.classList.add('loss');
+            else if (next === 'void') cell.classList.add('void');
+          });
+        });
+      } catch (err) {
+        grid.innerHTML = '<div style="color:var(--red);text-align:center;grid-column:1/-1;">Failed to load results.</div>';
+      }
+    }
+
+    $('vipSaveResultsBtn').addEventListener('click', async () => {
+      const entries = Object.entries(vipCalChanges);
+      if (!entries.length) return flashAlert($('vipResultsAlert'), 'No changes to save.', 'info');
+      
+      $('vipSaveResultsBtn').disabled = true;
+      let saved = 0;
+      let errors = 0;
+      
+      for (const [date, status] of entries) {
+        try {
+          await apiJsonBody(API_VIP, '/admin/results', 'PUT', { group_code: vipCalGroup, date, status });
+          saved++;
+        } catch (err) {
+          errors++;
+        }
+      }
+      
+      $('vipSaveResultsBtn').disabled = false;
+      
+      if (errors > 0) {
+        flashAlert($('vipResultsAlert'), `Saved ${saved} days, but ${errors} failed.`, 'error');
+      } else {
+        flashAlert($('vipResultsAlert'), `Saved all ${saved} days successfully.`, 'success');
+        vipCalChanges = {};
+        renderVipCalendar();
+      }
+    });
+
+    // =====================================================================
+    // ======================== VIP BUYERS =================================
+    // =====================================================================
+    $('vipBuyerRefreshBtn').addEventListener('click', loadVipBuyers);
+    $('vipBuyerSearch').addEventListener('input', () => {
+      clearTimeout(window._vipBuyerDebounce);
+      window._vipBuyerDebounce = setTimeout(loadVipBuyers, 350);
+    });
+    $('vipBuyerStatus').addEventListener('change', loadVipBuyers);
+
+    async function loadVipBuyers() {
+      const el = $('vipBuyersListContainer');
+      el.innerHTML = '<div class="skeleton" style="height:120px;"></div>';
+      const params = new URLSearchParams();
+      const q = $('vipBuyerSearch').value.trim();
+      const status = $('vipBuyerStatus').value;
+      if (q) params.set('q', q);
+      if (status) params.set('status', status);
+      
+      try {
+        const data = await apiJson(API_VIP, '/admin/buyers?' + params.toString());
+        const rows = data.buyers || [];
+        if (!rows.length) {
+          el.innerHTML = '<p class="muted">No VIP buyers matching these filters.</p>';
+          return;
+        }
+        el.innerHTML = `
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Phone</th><th>Package</th><th>Amount</th><th>Status</th><th>SMS</th>
+                  <th>Token</th><th>Expires</th><th>Created</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(b => `
+                  <tr>
+                    <td class="mono">${esc(b.phone)}</td>
+                    <td><span class="pill pill-yellow">${esc(b.package || '—')}</span></td>
+                    <td>${esc(fmtMoney(b.amount))}</td>
+                    <td>${b.status === 'paid' ? '<span class="pill pill-green">Paid</span>' : b.status === 'failed' ? '<span class="pill pill-red">Failed</span>' : '<span class="pill pill-yellow">Pending</span>'}</td>
+                    <td class="small">${esc(b.sms_status || '—')}</td>
+                    <td class="small mono">${b.token ? b.token.slice(0, 8) + '...' : '—'}</td>
+                    <td class="small">${b.expires_at ? esc(fmtShortDate(b.expires_at)) : '—'}</td>
+                    <td class="small">${esc(fmtShortDate(b.created_at))}</td>
+                    <td style="white-space:nowrap;">
+                      <button class="btn btn-sm btn-outline" data-vip-resend-sms="${esc(b.id)}" title="Resend SMS">
+                        <i class="fa-solid fa-paper-plane"></i>
+                      </button>
+                      ${b.token ? `<button class="btn btn-sm btn-red" data-vip-revoke="${esc(b.token)}" title="Revoke">
+                        <i class="fa-solid fa-ban"></i>
+                      </button>` : ''}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        el.querySelectorAll('[data-vip-resend-sms]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            try {
+              await apiJsonBody(API_VIP, '/admin/resend', 'POST', { order_id: btn.dataset.vipResendSms });
+              flashAlert($('vipGrantAlert'), 'SMS re-queued.', 'success');
+            } catch (err) {
+              alert(err.message);
+            }
+          });
+        });
+        el.querySelectorAll('[data-vip-revoke]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (!confirm('Revoke this VIP pass?')) return;
+            try {
+              await apiJsonBody(API_VIP, '/admin/revoke', 'POST', { token: btn.dataset.vipRevoke, revoked: true });
+              flashAlert($('vipGrantAlert'), 'VIP pass revoked.', 'success');
+              await loadVipBuyers();
+            } catch (err) {
+              alert(err.message);
+            }
+          });
+        });
+      } catch (err) {
+        el.innerHTML = '<p class="alert alert-error">' + esc(err.message) + '</p>';
+      }
+    }
+
+    $('vipGrantForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const phone = $('vipGrantPhone').value.trim();
+      const pkg = $('vipGrantPackage').value;
+      if (!phone) return;
+      try {
+        const data = await apiJsonBody(API_VIP, '/admin/grant', 'POST', { phone, package: pkg });
+        flashAlert($('vipGrantAlert'), 'VIP Pass granted.', 'success');
+        $('vipGrantLinkBox').classList.remove('hidden');
+        $('vipGrantLink').textContent = data.link || '(no link returned)';
+        $('vipGrantPhone').value = '';
+        await loadVipBuyers();
+      } catch (err) {
+        flashAlert($('vipGrantAlert'), err.message, 'error');
+      }
+    });
+
+    // =====================================================================
+    // ======================== VIP SETTINGS ===============================
+    // =====================================================================
+    async function loadVipSettings() {
+      try {
+        const data = await apiJson(API_VIP, '/admin/settings');
+        const s = data.settings || {};
+        $('setPriceOdd2').value = s.odd2_price;
+        $('setPriceOdd3').value = s.odd3_price;
+        $('setPriceOdd5').value = s.odd5_price;
+        $('setPriceDaily').value = s.daily_price;
+        $('setPriceMonthly').value = s.monthly_price;
+        $('setVipSmsTemplate').value = s.sms_template;
+        $('setVipDisclaimer').value = s.disclaimer;
+      } catch (err) {
+        flashAlert($('vipSettingsAlert'), err.message, 'error');
+      }
+    }
+
+    $('vipSettingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        odd2_price: $('setPriceOdd2').value,
+        odd3_price: $('setPriceOdd3').value,
+        odd5_price: $('setPriceOdd5').value,
+        daily_price: $('setPriceDaily').value,
+        monthly_price: $('setPriceMonthly').value,
+        sms_template: $('setVipSmsTemplate').value,
+        disclaimer: $('setVipDisclaimer').value
+      };
+      try {
+        $('vipSaveSettingsBtn').disabled = true;
+        await apiJsonBody(API_VIP, '/admin/settings', 'POST', payload);
+        flashAlert($('vipSettingsAlert'), 'VIP Settings saved.', 'success');
+      } catch (err) {
+        flashAlert($('vipSettingsAlert'), err.message, 'error');
+      } finally {
+        $('vipSaveSettingsBtn').disabled = false;
+      }
+    });
+
+
+    // =====================================================================
+    // ======================== OLD PASS SECTIONS ==========================
+    // =====================================================================
     function resetTicketForm() {
       editingTicketId = null;
       $('ticketFormTitle').textContent = 'Create Ticket';
@@ -1222,10 +1988,10 @@
       try {
         $('saveTicketBtn').disabled = true;
         if (editingTicketId) {
-          await apiJsonBody('/admin/tickets/' + editingTicketId, 'PUT', payload);
+          await apiJsonBody(API_PASS, '/admin/tickets/' + editingTicketId, 'PUT', payload);
           flashAlert($('ticketAlert'), 'Ticket updated.', 'success');
         } else {
-          await apiJsonBody('/admin/tickets', 'POST', payload);
+          await apiJsonBody(API_PASS, '/admin/tickets', 'POST', payload);
           flashAlert($('ticketAlert'), 'Ticket created.', 'success');
         }
         resetTicketForm();
@@ -1241,15 +2007,14 @@
       const el = $('ticketsListContainer');
       el.innerHTML = '<div class="skeleton" style="height:120px;"></div>';
       try {
-        // ensure bookmakers are available for the codes builder
         if (!bookmakersCache.length) {
           try {
-            const bm = await apiJson('/admin/bookmakers');
+            const bm = await apiJson(API_PASS, '/admin/bookmakers');
             bookmakersCache = bm.bookmakers || [];
-          } catch (_) { /* ignore */ }
+          } catch (_) { }
           if (!editingTicketId) { renderLegs(); renderCodes(); }
         }
-        const data = await apiJson('/admin/tickets');
+        const data = await apiJson(API_PASS, '/admin/tickets');
         const tickets = data.tickets || [];
         if (!tickets.length) {
           el.innerHTML = '<p class="muted">No tickets yet.</p>';
@@ -1307,9 +2072,7 @@
     }
 
     function editTicket(id) {
-      const t = bookmakersCache && document.querySelector(`[data-edit="${id}"]`);
-      // find ticket from last loaded (we re-fetch to be safe)
-      apiJson('/admin/tickets').then(data => {
+      apiJson(API_PASS, '/admin/tickets').then(data => {
         const ticket = (data.tickets || []).find(x => x.id === id);
         if (!ticket) return;
         editingTicketId = id;
@@ -1331,7 +2094,7 @@
     async function deleteTicket(id) {
       if (!confirm('Delete ticket #' + id + '?')) return;
       try {
-        await apiJson('/admin/tickets/' + id, { method: 'DELETE' });
+        await apiJson(API_PASS, '/admin/tickets/' + id, { method: 'DELETE' });
         flashAlert($('ticketAlert'), 'Ticket deleted.', 'success');
         await loadTickets();
       } catch (err) {
@@ -1339,7 +2102,7 @@
       }
     }
 
-    // ============ BUYERS ============
+    // ============ OLD BUYERS ============
     $('buyerRefreshBtn').addEventListener('click', loadBuyers);
     ['buyerSearch', 'buyerDate', 'buyerStatus'].forEach(id => {
       $(id).addEventListener('input', () => {
@@ -1359,7 +2122,7 @@
       if (date) params.set('date', date);
       if (status) params.set('status', status);
       try {
-        const data = await apiJson('/admin/buyers?' + params.toString());
+        const data = await apiJson(API_PASS, '/admin/buyers?' + params.toString());
         $('statToday').textContent = String(data.today.count);
         $('statTodayTotal').textContent = fmtMoney(data.today.total);
         $('statAll').textContent = String(data.all.count);
@@ -1434,7 +2197,7 @@
       const phone = $('grantPhone').value.trim();
       if (!phone) return;
       try {
-        const data = await apiJsonBody('/admin/grant', 'POST', { phone });
+        const data = await apiJsonBody(API_PASS, '/admin/grant', 'POST', { phone });
         flashAlert($('grantAlert'), 'Pass granted.', 'success');
         $('grantLinkBox').classList.remove('hidden');
         $('grantLink').textContent = data.link || '(no link returned)';
@@ -1456,7 +2219,7 @@
     async function revokePass(code) {
       if (!confirm('Revoke pass ' + code + '?')) return;
       try {
-        await apiJsonBody('/admin/revoke', 'POST', { code, revoked: true });
+        await apiJsonBody(API_PASS, '/admin/revoke', 'POST', { code, revoked: true });
         flashAlert($('revokeAlert'), 'Pass revoked.', 'success');
         if (currentSection === 'buyers') await loadBuyers();
       } catch (err) {
@@ -1466,19 +2229,19 @@
 
     async function resendSms(orderId) {
       try {
-        await apiJsonBody('/admin/sms/resend', 'POST', { order_id: orderId });
-        flashAlert($('buyerRefreshBtn') && $('grantAlert') ? $('grantAlert') : null, 'SMS re-queued.', 'success');
+        await apiJsonBody(API_PASS, '/admin/sms/resend', 'POST', { order_id: orderId });
+        flashAlert($('grantAlert'), 'SMS re-queued.', 'success');
         await loadBuyers();
       } catch (err) {
         alert(err.message);
       }
     }
 
-    // ============ SMS ============
+    // ============ OLD SMS ============
     $('smsRefreshBtn').addEventListener('click', loadSms);
     $('smsSendAllBtn').addEventListener('click', async () => {
       try {
-        const data = await apiJsonBody('/admin/sms/send-now', 'POST', {});
+        const data = await apiJsonBody(API_PASS, '/admin/sms/send-now', 'POST', {});
         alert('Attempted: ' + data.attempted);
         await loadSms();
       } catch (err) {
@@ -1490,7 +2253,7 @@
       const el = $('smsListContainer');
       el.innerHTML = '<div class="skeleton" style="height:120px;"></div>';
       try {
-        const data = await apiJson('/admin/sms');
+        const data = await apiJson(API_PASS, '/admin/sms');
         const status = $('smsWindowStatus');
         status.classList.remove('hidden');
         if (data.window_open) {
@@ -1538,7 +2301,7 @@
         el.querySelectorAll('[data-sms-send]').forEach(btn => {
           btn.addEventListener('click', async () => {
             try {
-              await apiJsonBody('/admin/sms/send-now', 'POST', { id: Number(btn.dataset.smsSend) });
+              await apiJsonBody(API_PASS, '/admin/sms/send-now', 'POST', { id: Number(btn.dataset.smsSend) });
               await loadSms();
             } catch (err) {
               alert(err.message);
@@ -1550,10 +2313,10 @@
       }
     }
 
-    // ============ SETTINGS ============
+    // ============ OLD SETTINGS ============
     async function loadSettings() {
       try {
-        const data = await apiJson('/admin/settings');
+        const data = await apiJson(API_PASS, '/admin/settings');
         const s = data.settings || {};
         $('setTicketsToShow').value = s.tickets_to_show;
         $('setPrice').value = s.price;
@@ -1576,7 +2339,7 @@
       };
       try {
         $('saveSettingsBtn').disabled = true;
-        await apiJsonBody('/admin/settings', 'POST', payload);
+        await apiJsonBody(API_PASS, '/admin/settings', 'POST', payload);
         flashAlert($('settingsAlert'), 'Settings saved.', 'success');
       } catch (err) {
         flashAlert($('settingsAlert'), err.message, 'error');
@@ -1585,7 +2348,7 @@
       }
     });
 
-    // ============ BOOKMAKERS ============
+    // ============ BOOKMAKERS (SHARED) ============
     function resetBookmakerForm() {
       editingBookmakerId = null;
       $('bookmakerFormTitle').textContent = 'Add Bookmaker';
@@ -1605,10 +2368,10 @@
       const payload = { name, logo_url: $('bmLogo').value.trim() || null, sort: Number($('bmSort').value) || 0 };
       try {
         if (editingBookmakerId) {
-          await apiJsonBody('/admin/bookmakers/' + editingBookmakerId, 'PUT', payload);
+          await apiJsonBody(API_VIP, '/admin/bookmakers/' + editingBookmakerId, 'PUT', payload);
           flashAlert($('bookmakerAlert'), 'Bookmaker updated.', 'success');
         } else {
-          await apiJsonBody('/admin/bookmakers', 'POST', payload);
+          await apiJsonBody(API_VIP, '/admin/bookmakers', 'POST', payload);
           flashAlert($('bookmakerAlert'), 'Bookmaker added.', 'success');
         }
         resetBookmakerForm();
@@ -1623,7 +2386,7 @@
       const el = $('bookmakersListContainer');
       el.innerHTML = '<div class="skeleton" style="height:100px;"></div>';
       try {
-        const data = await apiJson('/admin/bookmakers');
+        const data = await apiJson(API_VIP, '/admin/bookmakers');
         bookmakersCache = data.bookmakers || [];
         if (!bookmakersCache.length) {
           el.innerHTML = '<p class="muted">No bookmakers yet.</p>';
@@ -1668,7 +2431,7 @@
           btn.addEventListener('click', async () => {
             if (!confirm('Delete bookmaker?')) return;
             try {
-              await apiJson('/admin/bookmakers/' + btn.dataset.bmDel, { method: 'DELETE' });
+              await apiJson(API_VIP, '/admin/bookmakers/' + btn.dataset.bmDel, { method: 'DELETE' });
               bookmakersCache = [];
               await loadBookmakers();
             } catch (err) {
@@ -1681,7 +2444,7 @@
       }
     }
 
-    // ============ TEAMS ============
+    // ============ TEAMS (SHARED) ============
     let teamSearchDebounce = null;
     $('teamSearch').addEventListener('input', () => {
       clearTimeout(teamSearchDebounce);
@@ -1696,7 +2459,7 @@
       }
       el.innerHTML = '<div class="skeleton" style="height:100px;"></div>';
       try {
-        const data = await apiJson('/admin/teams/search?q=' + encodeURIComponent(q));
+        const data = await apiJson(API_VIP, '/admin/teams/search?q=' + encodeURIComponent(q));
         const saved = data.saved || [];
         const remote = data.remote || [];
         el.innerHTML = `
@@ -1729,7 +2492,7 @@
           btn.addEventListener('click', async () => {
             try {
               btn.disabled = true;
-              await apiJsonBody('/admin/teams', 'POST', {
+              await apiJsonBody(API_VIP, '/admin/teams', 'POST', {
                 name: btn.dataset.teamSave,
                 badge_url: btn.dataset.teamBadge
               });
@@ -1746,7 +2509,7 @@
           btn.addEventListener('click', async () => {
             if (!confirm('Delete saved logo for ' + btn.dataset.teamDel + '?')) return;
             try {
-              await apiJson('/admin/teams?name=' + encodeURIComponent(btn.dataset.teamDel), { method: 'DELETE' });
+              await apiJson(API_VIP, '/admin/teams?name=' + encodeURIComponent(btn.dataset.teamDel), { method: 'DELETE' });
               await loadTeamSearch($('teamSearch').value.trim());
             } catch (err) {
               alert(err.message);
@@ -1769,7 +2532,7 @@
         const fd = new FormData();
         fd.append('file', file);
         const token = await currentUser.getIdToken();
-        const res = await fetch(API + '/admin/upload', {
+        const res = await fetch(API_VIP + '/admin/upload', {
           method: 'POST',
           headers: { 'Authorization': 'Bearer ' + token },
           body: fd
@@ -1790,7 +2553,7 @@
       if (!name) return flashAlert($('customTeamAlert'), 'Team name required.', 'error');
       if (!logo) return flashAlert($('customTeamAlert'), 'Please upload a logo first.', 'error');
       try {
-        await apiJsonBody('/admin/teams', 'POST', { name, logo_url: logo });
+        await apiJsonBody(API_VIP, '/admin/teams', 'POST', { name, logo_url: logo });
         flashAlert($('customTeamAlert'), 'Team saved.', 'success');
         $('customTeamForm').reset();
         $('customTeamPreview').style.display = 'none';
@@ -1802,6 +2565,7 @@
 
     // ============ INIT ============
     resetTicketForm();
+    resetVipTicketForm();
   </script>
 </body>
-</html>
+          </html>
