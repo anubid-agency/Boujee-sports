@@ -1,9 +1,9 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Boujee Sports — Premium picks &amp; live tracker</title>
+<title>Boujee Sports — VIP Tickets & Monthly Results</title>
 <meta name="description" content="Structured betting, transparent tracker. Free picks, VIP membership." />
 
 <meta property="og:type" content="website">
@@ -30,13 +30,9 @@
   --bg:#030303; --panel:#0d0d0d; --panel2:#141414; --line:#222222; --line-hover:#383838;
   --text:#f7f7f7; --muted:#888888; --red:#ef1b2d; --red-hover:#d01526; --green:#2fbf71; --amber:#ffb020;
   --tg:#229ED9; --tg-hover:#1c88bb;
+  --blue:#2f7dd8;
 
-  --font-main:
-    -apple-system, BlinkMacSystemFont,
-    'SF Pro Display', 'SF Pro Text',
-    'Helvetica Neue', Helvetica, Arial,
-    'Inter', system-ui, sans-serif;
-
+  --font-main: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, 'Inter', system-ui, sans-serif;
   --font-display: var(--font-main);
 }
 
@@ -53,10 +49,7 @@ body{
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
 
-h1,h2,h3,.stat-number,.pick-odds,.time-ago{
-  font-family:var(--font-display);
-  letter-spacing:-.01em;
-}
+h1,h2,h3,.stat-number,.pick-odds,.time-ago{ font-family:var(--font-display); letter-spacing:-.01em; }
 h1,h2,h3{font-weight:800}
 
 /* topbar */
@@ -74,7 +67,7 @@ h1,h2,h3{font-weight:800}
 }
 .auth-link:hover{background:var(--red);color:#fff}
 
-/* telegram button - icon only */
+/* telegram button */
 .btn-tg{
   background:var(--tg);color:#fff;border:2px solid var(--tg);
   display:inline-flex;align-items:center;justify-content:center;
@@ -84,7 +77,7 @@ h1,h2,h3{font-weight:800}
 .btn-tg:hover{background:var(--tg-hover);border-color:var(--tg-hover);transform:translateY(-1px);box-shadow:0 4px 14px rgba(34,158,217,0.35)}
 .btn-tg i{font-size:1.2rem}
 
-/* buttons with smooth transitions */
+/* buttons */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;
   font-weight:700;font-family:var(--font-display);font-size:.9rem;
@@ -97,7 +90,7 @@ h1,h2,h3{font-weight:800}
 .btn-outline{background:transparent;border-color:#3a3a3a;color:#fff}
 .btn-outline:hover{border-color:var(--red);background:rgba(239,27,45,0.05);transform:translateY(-1px)}
 
-/* hero with hero.jpg background */
+/* hero */
 .hero{padding:60px 0 50px;border-bottom:1px solid var(--line);background:linear-gradient(rgba(3,3,3,0.85), rgba(3,3,3,0.92)), url('hero.jpg') center/cover no-repeat}
 .hero-content{max-width:640px}
 .eyebrow{font-family:var(--font-main);color:var(--red);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
@@ -110,101 +103,6 @@ section.sec{padding:36px 0;border-bottom:1px solid var(--line)}
 .section-head{margin-bottom:20px}
 .section-head h2{font-size:24px;margin-bottom:4px;letter-spacing:-.02em}
 .section-head p{color:var(--muted);max-width:560px;line-height:1.5;font-size:.9rem}
-
-/* table base */
-.table-wrap{overflow-x:auto;border:1px solid var(--line);background:#0d0d0d}
-table{width:100%;border-collapse:collapse;min-width:640px;font-family:var(--font-main)}
-th,td{padding:12px 14px;border-bottom:1px solid #1a1a1a;text-align:left;font-size:13px}
-th{color:#8f8f8f;font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:#111111;font-family:var(--font-main)}
-.win{color:var(--green);font-weight:700}
-.loss{color:#ff6767;font-weight:700}
-.pending{color:var(--amber);font-weight:700}
-
-/* =====================================================
-   PREDICTIONS AND ODDS
-   ===================================================== */
-#predictions { background: var(--bg); }
-.pred-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
-.pred-head h2 { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
-.pred-tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.pred-tabs .btn-outline { padding: 8px 14px; font-size: 12px; color: var(--text); border-color: var(--line); }
-.pred-tabs .btn-outline.active { background: var(--red); border-color: var(--red); color: #fff; }
-.fx-search { background: #0a0a0a; border: 1px solid var(--line); color: #fff; padding: 8px 12px; font-family: var(--font-main); outline: none; width: 100%; max-width: 260px; font-size: 13px; margin-left: auto; }
-.fx-search:focus { border-color: var(--red); }
-@media (max-width: 600px) { .fx-search { margin-left: 0; max-width: 100%; } }
-
-.pred-table { width: 100%; min-width: 850px; border-collapse: collapse; font-family: var(--font-main); }
-.pred-table th, .pred-table td { padding: 10px 12px; text-align: center; vertical-align: middle; border: 1px solid #141414; }
-
-.th-main th { background: #111; color: #fff; font-weight: 800; font-family: var(--font-display); text-transform: uppercase; font-size: 11px; border-bottom: 2px solid var(--red); border-top: 1px solid #222; border-left: 1px solid #222; border-right: 1px solid #222; }
-.th-sub th { background: #141414; color: #888; font-weight: 700; font-size: 10px; border: 1px solid #222; text-transform: uppercase; }
-
-/* Alternating row colors for predictions table */
-.pred-table tbody tr:nth-child(odd) { background: #080808; }
-.pred-table tbody tr:nth-child(even) { background: #121212; }
-.pred-table tbody tr { border-bottom: 1px solid #222; transition: background 0.15s ease; }
-.pred-table tbody tr:hover { background: rgba(255,255,255,0.03); }
-
-/* Sticky columns */
-.pred-table .col-time { position: sticky; left: 0; width: 60px; min-width: 60px; max-width: 60px; z-index: 10; border-right: 1px solid #141414; }
-.pred-table .col-match { position: sticky; left: 60px; width: 250px; min-width: 250px; max-width: 250px; z-index: 10; border-right: 1px solid #222; }
-.pred-table thead .col-time, .pred-table thead .col-match { z-index: 12; background: #111; border-bottom: 2px solid var(--red); }
-.pred-table thead .th-sub .col-match { background: #141414; }
-
-.pred-table tbody tr:nth-child(odd) .col-time, 
-.pred-table tbody tr:nth-child(odd) .col-match { background: #080808; }
-.pred-table tbody tr:nth-child(even) .col-time, 
-.pred-table tbody tr:nth-child(even) .col-match { background: #121212; }
-
-.league-row td { background: #161616 !important; border-bottom: 2px solid var(--red); padding: 7px 10px; text-align: left; position: sticky; left: 0; z-index: 9; }
-.league-flag { width: 16px; height: 11px; object-fit: cover; margin-right: 8px; vertical-align: middle; }
-.league-name { color: var(--red); font-weight: 800; font-size: 11px; text-transform: uppercase; vertical-align: middle; }
-
-/* Cell contents */
-.time-box { display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.time-val { font-size: 13px; font-weight: 800; font-family: var(--font-display); }
-.time-date { font-size: 9px; color: var(--muted); margin-top: 2px; }
-
-.match-box { display: flex; align-items: center; justify-content: center; width: 100%; gap: 8px; }
-.match-team { flex: 1; display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 12px; }
-.match-home { justify-content: flex-end; text-align: right; }
-.match-away { justify-content: flex-start; text-align: left; }
-.match-vs { font-size: 10px; color: var(--muted); font-weight: 800; }
-.team-logo { width: 18px; height: 18px; object-fit: contain; }
-.team-no-logo { width: 18px; height: 18px; background: #222; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 800; color: #fff; text-transform: uppercase; }
-
-.prob-val { font-size: 13px; font-weight: 800; }
-.prob-high { background: var(--red); color: #fff; border: 1px solid var(--red); }
-
-.pick-val { font-size: 13px; font-weight: 900; background: var(--red); color: #fff; }
-.pick-correct { background: var(--red); color: #fff; border: 2px solid #fff; }
-.pick-wrong { background: #141414; color: #666; border: 1px solid #333; }
-
-.cs-val { background: #1c1c1c; color: #fff; font-weight: 800; font-size: 13px; }
-.odds-val { font-size: 12px; font-weight: 600; color: #ccc; }
-
-.res-score { font-size: 13px; font-weight: 800; }
-.res-stat { font-size: 9px; color: var(--muted); margin-top: 2px; }
-
-/* Triangles */
-.tri-up { display: inline-block; width: 0; height: 0; border-left: 3px solid transparent; border-right: 3px solid transparent; border-bottom: 4px solid #fff; margin-left: 3px; vertical-align: middle; }
-.tri-down { display: inline-block; width: 0; height: 0; border-left: 3px solid transparent; border-right: 3px solid transparent; border-top: 4px solid var(--red); margin-left: 3px; vertical-align: middle; }
-
-/* Responsive hiding for mobile (<600px) */
-@media (max-width: 600px) {
-  .hide-sm { display: none !important; }
-}
-
-@media (max-width: 768px) {
-  .pred-table .col-match {
-    position: static !important;
-    width: auto !important;
-    min-width: 200px !important;
-  }
-  .league-row td {
-    position: static !important;
-  }
-}
 
 /* VIP / PRICING SECTION */
 .vip-wrapper{
@@ -224,6 +122,29 @@ th{color:#8f8f8f;font-size:11px;text-transform:uppercase;letter-spacing:.08em;ba
 .tick{color:#dddddd;font-size:.85rem;display:flex;align-items:center;gap:8px}
 .tick i{color:var(--green);font-size:0.85rem}
 
+.toggle-wrap{display:flex;justify-content:center;margin-bottom:10px}
+.toggle-bg{display:inline-flex;background:#111;border:1px solid var(--line);padding:3px;gap:2px}
+.toggle-btn{background:transparent;border:none;color:#888;padding:6px 16px;font-weight:700;font-size:.85rem;cursor:pointer;transition:0.2s;}
+.toggle-btn.active{background:var(--red);color:#fff;}
+
+/* CALENDAR */
+.calendar-wrap { background: #111; border: 1px solid var(--line); padding: 20px; }
+.cal-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.cal-tab { background: #1a1a1a; border: 1px solid #2a2a2a; color: #aaa; padding: 8px 16px; cursor: pointer; font-weight: 600; text-transform: uppercase; font-size: 0.85rem; }
+.cal-tab.active { background: var(--red); border-color: var(--red); color: #fff; }
+.cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.cal-month-title { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; }
+.cal-nav-btn { background: #222; border: none; color: #fff; padding: 8px 12px; cursor: pointer; }
+.cal-nav-btn:hover { background: var(--red); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.cal-day-name { font-size: 0.75rem; color: #666; font-weight: 700; text-transform: uppercase; padding-bottom: 8px; }
+.cal-day { background: #1a1a1a; padding: 10px 0; font-size: 0.8rem; font-weight: 700; border: 1px solid transparent; }
+.cal-day.empty { background: transparent; }
+.cal-day.win { background: rgba(47,191,113,0.15); border-color: var(--green); color: var(--green); }
+.cal-day.loss { background: rgba(239,27,45,0.15); border-color: var(--red); color: #ff6767; }
+.cal-day.void { background: rgba(47,125,216,0.15); border-color: var(--blue); color: #5aa8f0; }
+.cal-totals { display: flex; gap: 16px; margin-top: 16px; justify-content: center; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; }
+
 /* skeleton */
 .skeleton{background:linear-gradient(90deg,var(--panel) 25%,var(--panel2) 37%,var(--panel) 63%);background-size:400% 100%;animation:sk 1.4s ease infinite}
 @keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
@@ -242,9 +163,7 @@ footer a{color:#f7f7f7;transition:color 0.2s ease}
 footer a:hover{color:var(--red)}
 .hidden{display:none!important}
 
-/* =====================================================
-   PAYMENT MODAL
-   ===================================================== */
+/* PAYMENT MODAL */
 .pay-modal-overlay{
   position:fixed;inset:0;background:rgba(0,0,0,.88);
   z-index:500;display:none;align-items:center;justify-content:center;
@@ -274,49 +193,18 @@ footer a:hover{color:var(--red)}
 
 .pay-header{text-align:center;margin-bottom:16px}
 .pay-header img{width:40px;height:40px;object-fit:contain;margin-bottom:8px}
-.pay-header h2{
-  font-size:1.35rem;font-weight:800;text-transform:uppercase;
-  letter-spacing:-.01em;margin-bottom:6px;color:#fff;
-}
+.pay-header h2{ font-size:1.35rem;font-weight:800;text-transform:uppercase; letter-spacing:-.01em;margin-bottom:6px;color:#fff; }
 .pay-header p{color:#aaaaaa;font-size:.85rem;line-height:1.4;max-width:320px;margin:0 auto}
 .pay-header p strong{color:#fff}
 
-.pay-price-line{
-  background:#070707;border:1px solid #222222;
-  padding:14px;text-align:center;margin-bottom:16px;
-}
-.pay-price{
-  display:block;font-family:var(--font-display);
-  font-size:1.8rem;font-weight:900;color:var(--red);
-  letter-spacing:-.02em;line-height:1.1;
-}
-.pay-price-sub{
-  display:block;color:#888888;font-size:.72rem;
-  text-transform:uppercase;letter-spacing:.08em;margin-top:3px;
-}
-
-/* Region toggle inside payment modal */
-.pay-region-group{margin-bottom:14px}
-.pay-region-label{display:block;color:#999;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
-.pay-region-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.pay-region-tab{
-  background:#181818;border:1px solid #282828;color:#bbb;padding:10px;
-  font-weight:700;font-size:.85rem;text-transform:uppercase;cursor:pointer;
-  text-align:center;transition:all .2s ease;font-family:var(--font-display);
-}
-.pay-region-tab.active{background:var(--red);border-color:var(--red);color:#fff}
-
 .pay-input-group{margin-bottom:12px}
-.pay-input-group label{
-  display:block;color:#999999;font-size:.75rem;
-  text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;
-}
-.pay-input-group input{
+.pay-input-group label{ display:block;color:#999999;font-size:.75rem; text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px; }
+.pay-input-group input, .pay-input-group select{
   width:100%;background:#181818;border:1px solid #282828;
   color:#fff;padding:12px;font-size:0.95rem;font-family:var(--font-main);
-  outline:none;transition:border-color .2s ease;
+  outline:none;transition:border-color .2s ease; appearance: none;
 }
-.pay-input-group input:focus{border-color:var(--red)}
+.pay-input-group input:focus, .pay-input-group select:focus{border-color:var(--red)}
 .pay-input-hint{color:#777777;font-size:.72rem;margin-top:5px}
 
 .pay-cta{width:100%;justify-content:center;padding:14px 18px;font-size:0.95rem;margin-top:4px}
@@ -325,33 +213,25 @@ footer a:hover{color:var(--red)}
 .pay-alert.err{background:#280808;border-left:3px solid var(--red);color:#ff6b6b}
 .pay-alert.ok{background:#082808;border-left:3px solid var(--green);color:var(--green)}
 
-.pay-footer{margin-top:14px;padding-top:12px;border-top:1px solid #1c1c1c;text-align:center}
-.pay-footer a{color:#999999;font-size:.8rem;text-decoration:underline;text-decoration-color:#333;transition:color 0.2s ease}
+.pay-footer{margin-top:14px;padding-top:12px;border-top:1px solid #1c1c1c;text-align:center; display: flex; flex-direction: column; gap: 10px;}
+.pay-footer a{color:#999999;font-size:.8rem;text-decoration:underline;text-decoration-color:#333;transition:color 0.2s ease; cursor: pointer;}
 .pay-footer a:hover{color:var(--red);text-decoration-color:var(--red)}
-
 .pay-disclaimer{text-align:center;color:#666666;font-size:.7rem;margin-top:12px;line-height:1.3}
 
-/* verifying state */
 .pay-verify{text-align:center;padding:12px 0}
-.pay-spinner{
-  width:38px;height:38px;margin:8px auto 16px;
-  border:3px solid #282828;border-top-color:var(--red);
-  animation:paySpin 0.9s linear infinite;
-}
+.pay-spinner{ width:38px;height:38px;margin:8px auto 16px; border:3px solid #282828;border-top-color:var(--red); animation:paySpin 0.9s linear infinite; }
 @keyframes paySpin{to{transform:rotate(360deg)}}
 .pay-verify h3{font-size:1.1rem;text-transform:uppercase;letter-spacing:.02em;margin-bottom:6px;color:#fff}
 .pay-verify p{color:#999;font-size:.82rem;line-height:1.4}
 
-/* done state */
 .pay-done{text-align:center;padding:12px 0}
-.pay-done .icon-ok{
-  width:46px;height:46px;margin:0 auto 14px;
-  background:#082808;border:1px solid var(--green);
-  display:flex;align-items:center;justify-content:center;
-  color:var(--green);font-size:1.3rem;
-}
+.pay-done .icon-ok{ width:46px;height:46px;margin:0 auto 14px; background:#082808;border:1px solid var(--green); display:flex;align-items:center;justify-content:center; color:var(--green);font-size:1.3rem; }
 .pay-done h3{font-size:1.1rem;text-transform:uppercase;color:#fff;margin-bottom:6px}
 .pay-done p{color:#999;font-size:.82rem;line-height:1.4}
+
+.pass-pending-box { max-width: 440px; margin: 20px auto; padding: 16px; background: #111; border-left: 4px solid var(--amber); font-size: 0.9rem; color: #ddd; }
+.old-pass-resend-box { max-width: 400px; margin: 20px auto; padding: 20px; background: #0d0d0d; border: 1px solid var(--line); }
+.old-pass-resend-box h3 { font-size: 1rem; color: #aaa; margin-bottom: 10px; text-transform: uppercase; }
 
 @media(max-width:850px){
   .vip-grid-options{grid-template-columns:1fr}
@@ -360,7 +240,6 @@ footer a:hover{color:var(--red)}
   .wrap{padding:0 14px}
   .pay-modal{padding:20px 14px 16px}
   .pay-header h2{font-size:1.25rem}
-  .pay-price{font-size:1.5rem}
   .logo-wrap span{font-size:16px}
   .auth-link{padding:8px 10px;font-size:.78rem}
   .btn-tg{width:38px;height:38px}
@@ -384,114 +263,139 @@ footer a:hover{color:var(--red)}
 <!-- HERO -->
 <section class="hero"><div class="wrap">
   <div class="hero-content">
-    <div class="eyebrow">Daily predictions &amp; odds</div>
-    <h1>Daily football predictions and odds</h1>
-    <p>Model-driven statistical soccer analysis, probability percentages, and verified tracking.</p>
+    <div class="eyebrow">Daily VIP Tickets</div>
+    <h1>Get today's winning tickets</h1>
+    <p>Premium picks delivered instantly via SMS. Choose your package below and start winning today.</p>
     <div class="cta-row">
-      <a href="#predictions" class="btn btn-red">View predictions</a>
-      <button type="button" data-open-pay class="btn btn-outline">Get daily access</button>
+      <a href="#pricing" class="btn btn-red">Choose Package</a>
     </div>
   </div>
 </div></section>
 
-<!-- PREDICTIONS AND ODDS -->
-<section class="sec" id="predictions"><div class="wrap">
-  <div class="pred-head">
-    <h2 id="pred-heading">Predictions and odds - Today</h2>
-    <div class="pred-tabs">
-      <button class="btn btn-outline active" id="tab-today">Today</button>
-      <button class="btn btn-outline" id="tab-tomorrow">Tomorrow</button>
-      <button class="btn btn-outline" id="tab-week">This week</button>
-      <button class="btn btn-outline" id="tab-all">All</button>
-      <button class="btn btn-outline active" id="top-toggle">Top leagues</button>
-      <input type="text" id="fx-q" placeholder="Search team or league..." class="fx-search">
-    </div>
-    <p class="micro" style="margin-top:0;color:var(--muted);font-size:11px">Predictions may change before kickoff. 18+ only. Betting involves risk.</p>
+<!-- PENDING PASS POLLER (For buyers returning from Pesapal old flow) -->
+<div class="wrap">
+  <div id="passPendingBox" class="pass-pending-box hidden">
+    <i class="fa-solid fa-spinner fa-spin"></i> Checking your pass payment status...
   </div>
-
-  <div class="table-wrap">
-    <table class="pred-table">
-      <thead>
-        <tr class="th-main">
-          <th rowspan="2" class="col-time">Time</th>
-          <th class="col-match">Match</th>
-          <th colspan="3">Pred.</th>
-          <th rowspan="2">Pick</th>
-          <th rowspan="2" class="hide-sm">Avg<br>Goals</th>
-          <th class="hide-sm">Correct Score</th>
-          <th rowspan="2">Result</th>
-          <th class="hide-sm">Odds</th>
-        </tr>
-        <tr class="th-sub">
-          <th class="col-match text-center" style="z-index:11;">Home Team <span style="color:#666;font-size:9px;margin:0 4px">VS</span> Away Team</th>
-          <th>1</th>
-          <th>X</th>
-          <th>2 %</th>
-          <th class="hide-sm">Predicted</th>
-          <th class="hide-sm">Home/Draw/Away</th>
-        </tr>
-      </thead>
-      <tbody id="fx-body">
-        <!-- JS Injected -->
-      </tbody>
-    </table>
-  </div>
-</div></section>
+</div>
 
 <!-- PRICING SECTION -->
 <section class="sec" id="pricing"><div class="wrap">
   <div class="vip-wrapper">
     <div class="eyebrow">Boujee Sports VIP</div>
-    <h2 style="font-size:24px;margin:6px 0 14px">Choose your membership</h2>
+    <h2 style="font-size:24px;margin:6px 0 14px">Choose your ticket package</h2>
 
     <div class="vip-grid-options">
+      <!-- Odd 2 -->
       <div class="vip-tier-card">
         <div>
           <div style="display:flex;align-items:center;gap:8px;color:var(--red);font-weight:800;font-size:.95rem;margin-bottom:4px;">
-            <i class="fa-solid fa-calendar-day"></i> DAILY ACCESS
+            <i class="fa-solid fa-2"></i> ODD 2
           </div>
-          <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;margin-bottom:2px;" id="dailyPriceDisplay">UGX 2,000</div>
-          <div style="color:#888;font-size:.72rem;text-transform:uppercase;margin-bottom:6px;">or USD 1.00 international</div>
-          <p style="color:#aaaaaa;font-size:.82rem;line-height:1.4;margin-bottom:12px;">Access today's available VIP selections for 24 hours.</p>
+          <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;margin-bottom:2px;" class="price-odd2">UGX 20,000</div>
+          <div style="color:#888;font-size:.72rem;text-transform:uppercase;margin-bottom:6px;">Valid for 30 days</div>
+          <p style="color:#aaaaaa;font-size:.82rem;line-height:1.4;margin-bottom:12px;">Get high-probability 2-leg accumulators.</p>
           <div class="ticks-grid">
-            <div class="tick"><i class="fa-solid fa-check"></i>Today's researched selections</div>
-            <div class="tick"><i class="fa-solid fa-check"></i>Target odds: 1.80–2.00</div>
+            <div class="tick"><i class="fa-solid fa-check"></i>Max 3 matches per ticket</div>
             <div class="tick"><i class="fa-solid fa-check"></i>Instant delivery via SMS</div>
           </div>
         </div>
-        <button type="button" data-open-pay class="btn btn-red" style="width:100%">Get Daily Access</button>
+        <button type="button" data-open-pay data-package="odd2" class="btn btn-red" style="width:100%">Select Odd 2</button>
       </div>
 
+      <!-- Odd 3 -->
       <div class="vip-tier-card">
         <div>
           <div style="display:flex;align-items:center;gap:8px;color:var(--red);font-weight:800;font-size:.95rem;margin-bottom:4px;">
-            <i class="fa-solid fa-calendar-check"></i> MONTHLY VIP
+            <i class="fa-solid fa-3"></i> ODD 3
           </div>
-          <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;margin-bottom:6px;">UGX 40,000</div>
-          <p style="color:#aaaaaa;font-size:.82rem;line-height:1.4;margin-bottom:12px;">Enjoy VIP access for 30 days across all matchdays.</p>
+          <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;margin-bottom:2px;" class="price-odd3">UGX 25,000</div>
+          <div style="color:#888;font-size:.72rem;text-transform:uppercase;margin-bottom:6px;">Valid for 30 days</div>
+          <p style="color:#aaaaaa;font-size:.82rem;line-height:1.4;margin-bottom:12px;">Get balanced 3-leg accumulators.</p>
           <div class="ticks-grid">
-            <div class="tick"><i class="fa-solid fa-check"></i>30 Days full VIP access</div>
-            <div class="tick"><i class="fa-solid fa-check"></i>Priority daily ticket picks</div>
-            <div class="tick"><i class="fa-solid fa-check"></i>Full performance tracker</div>
+            <div class="tick"><i class="fa-solid fa-check"></i>Max 4 matches per ticket</div>
+            <div class="tick"><i class="fa-solid fa-check"></i>Instant delivery via SMS</div>
           </div>
         </div>
-        <a href="/signin.html" class="btn btn-red" style="width:100%">Join Monthly VIP</a>
+        <button type="button" data-open-pay data-package="odd3" class="btn btn-red" style="width:100%">Select Odd 3</button>
+      </div>
+
+      <!-- Odd 5 -->
+      <div class="vip-tier-card">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;color:var(--red);font-weight:800;font-size:.95rem;margin-bottom:4px;">
+            <i class="fa-solid fa-5"></i> ODD 5
+          </div>
+          <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;margin-bottom:2px;" class="price-odd5">UGX 30,000</div>
+          <div style="color:#888;font-size:.72rem;text-transform:uppercase;margin-bottom:6px;">Valid for 30 days</div>
+          <p style="color:#aaaaaa;font-size:.82rem;line-height:1.4;margin-bottom:12px;">Get high-return 5-leg accumulators.</p>
+          <div class="ticks-grid">
+            <div class="tick"><i class="fa-solid fa-check"></i>Max 5 matches per ticket</div>
+            <div class="tick"><i class="fa-solid fa-check"></i>Instant delivery via SMS</div>
+          </div>
+        </div>
+        <button type="button" data-open-pay data-package="odd5" class="btn btn-red" style="width:100%">Select Odd 5</button>
+      </div>
+
+      <!-- All Access -->
+      <div class="vip-tier-card" style="border-color:var(--red);">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;color:var(--red);font-weight:800;font-size:.95rem;margin-bottom:4px;">
+            <i class="fa-solid fa-crown"></i> ALL ACCESS
+          </div>
+          
+          <div class="toggle-wrap">
+            <div class="toggle-bg">
+              <button class="toggle-btn active" id="btnDaily">Daily</button>
+              <button class="toggle-btn" id="btnMonthly">Monthly</button>
+            </div>
+          </div>
+
+          <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;margin-bottom:2px;" id="allAccessPrice">UGX 3,000</div>
+          <div style="color:#888;font-size:.72rem;text-transform:uppercase;margin-bottom:6px;" id="allAccessDuration">Valid for 24 hours</div>
+          <p style="color:#aaaaaa;font-size:.82rem;line-height:1.4;margin-bottom:12px;">Unlock everything. Odd 2, Odd 3, and Odd 5 tickets.</p>
+          <div class="ticks-grid">
+            <div class="tick"><i class="fa-solid fa-check"></i>All VIP Groups Unlocked</div>
+            <div class="tick"><i class="fa-solid fa-check"></i>Instant delivery via SMS</div>
+          </div>
+        </div>
+        <button type="button" data-open-pay data-package="daily" id="btnAllAccess" class="btn btn-red" style="width:100%">Select Daily</button>
       </div>
     </div>
   </div>
 </div></section>
 
-<!-- LIVE TRACKER -->
-<section class="sec" id="tracker"><div class="wrap">
-  <div class="section-head"><div class="eyebrow">Transparency</div><h2>Live performance tracker</h2><p>Wins and losses stay visible. Nothing gets deleted.</p></div>
-  <div id="trackerSkel" class="skeleton" style="height:140px;"></div>
-  <div id="trackerBox" class="hidden table-wrap"></div>
+<!-- MONTHLY RESULTS CALENDAR -->
+<section class="sec" id="results"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Transparency</div><h2>Monthly Results</h2><p>Fully manual tracking. Nothing gets deleted.</p></div>
+  
+  <div class="calendar-wrap">
+    <div class="cal-tabs">
+      <button class="cal-tab active" data-group="odd2">Odd 2</button>
+      <button class="cal-tab" data-group="odd3">Odd 3</button>
+      <button class="cal-tab" data-group="odd5">Odd 5</button>
+    </div>
+    
+    <div class="cal-header">
+      <button class="cal-nav-btn" id="calPrev"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="cal-month-title" id="calMonth">Loading...</div>
+      <button class="cal-nav-btn" id="calNext"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+    
+    <div class="cal-grid" id="calGrid">
+      <!-- JS injected -->
+      <div class="skeleton" style="height:200px;grid-column:1/-1;"></div>
+    </div>
+    
+    <div class="cal-totals" id="calTotals">
+      <!-- JS injected -->
+    </div>
+  </div>
 </div></section>
+
 </main>
 
-<!-- =====================================================
-     PAYMENT MODAL
-     ===================================================== -->
+<!-- PAYMENT MODAL (KEPT, UPDATED FOR VIP) -->
 <div class="pay-modal-overlay" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
   <div class="pay-modal">
     <button class="pay-close" id="payClose" aria-label="Close">
@@ -500,45 +404,38 @@ footer a:hover{color:var(--red)}
 
     <div class="pay-header">
       <img src="/sports.png" alt="Boujee Sports">
-      <h2 id="payModalTitle">Unlock today's tickets</h2>
-      <p>Pay once to access today's selections for <strong><span id="payHours">24</span> hours</strong>. The pass link is delivered by SMS.</p>
+      <h2 id="payModalTitle">Unlock VIP Tickets</h2>
+      <p>Pay once to access today's selections. The pass link is delivered by SMS.</p>
     </div>
 
-    <!-- PAY STATE -->
     <div id="payStatePay">
-      <div class="pay-price-line">
-        <span class="pay-price" id="payPrice">UGX 2,000</span>
-        <span class="pay-price-sub">One-time payment</span>
-      </div>
-
-      <div class="pay-region-group">
-        <label class="pay-region-label">Select Region</label>
-        <div class="pay-region-tabs">
-          <button type="button" class="pay-region-tab active" data-region="ug">Uganda</button>
-          <button type="button" class="pay-region-tab" data-region="intl">International</button>
-        </div>
+      
+      <div class="pay-input-group">
+        <label for="payPackage">Select Package</label>
+        <select id="payPackage">
+          <option value="odd2">Odd 2 - UGX 20,000 (30 days)</option>
+          <option value="odd3">Odd 3 - UGX 25,000 (30 days)</option>
+          <option value="odd5">Odd 5 - UGX 30,000 (30 days)</option>
+          <option value="daily">All Access Daily - UGX 3,000 (24 hours)</option>
+          <option value="monthly">All Access Monthly - UGX 50,000 (30 days)</option>
+        </select>
       </div>
 
       <div class="pay-input-group">
         <label for="payPhone">Phone number</label>
         <input type="tel" id="payPhone" placeholder="0772 123 456" maxlength="16" autocomplete="tel" inputmode="tel">
-        <div class="pay-input-hint" id="payPhoneHint">Ugandan MTN or Airtel number. The pass link is sent here by SMS.</div>
+        <div class="pay-input-hint">Ugandan MTN or Airtel number. The pass link is sent here by SMS.</div>
       </div>
 
       <button class="btn btn-red pay-cta" id="payBtn" type="button">
-        Pay <span id="payBtnAmount">UGX 2,000</span> Now
+        Pay <span id="payBtnAmount">UGX 20,000</span> Now
       </button>
 
       <div id="payAlert" class="pay-alert hidden"></div>
 
-      <div class="pay-footer">
-        <a href="#" id="resendLink">Already paid? Resend my link</a>
-      </div>
-
-      <div class="pay-disclaimer" id="payDisclaimer">18+ only. Betting involves risk. Odds may change.</div>
+      <div class="pay-disclaimer" id="payDisclaimer">25+ only. Betting involves risk.</div>
     </div>
 
-    <!-- VERIFY STATE -->
     <div id="payStateVerify" class="hidden">
       <div class="pay-verify">
         <div class="pay-spinner"></div>
@@ -547,7 +444,6 @@ footer a:hover{color:var(--red)}
       </div>
     </div>
 
-    <!-- DONE STATE -->
     <div id="payStateDone" class="hidden">
       <div class="pay-done">
         <div class="icon-ok"><i class="fa-solid fa-check"></i></div>
@@ -555,6 +451,19 @@ footer a:hover{color:var(--red)}
         <p>Redirecting you to today's tickets...</p>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- STANDALONE RESEND FORM (For old pass buyers) -->
+<div class="wrap">
+  <div class="old-pass-resend-box">
+    <h3><i class="fa-solid fa-key"></i> Lost your link?</h3>
+    <p style="font-size:0.8rem;color:#888;margin-bottom:12px;">Enter your number to resend an active pass link via SMS.</p>
+    <form id="oldResendForm" style="display:flex;gap:8px;flex-wrap:wrap;">
+      <input type="tel" id="oldResendPhone" placeholder="0772 123 456" style="flex:1;min-width:150px;padding:10px;background:#1a1a1a;border:1px solid #333;color:#fff;">
+      <button type="submit" class="btn btn-outline" style="padding:10px 16px;">Resend</button>
+    </form>
+    <div id="oldResendAlert" style="font-size:0.8rem;margin-top:8px;color:var(--green);display:none;"></div>
   </div>
 </div>
 
@@ -569,13 +478,12 @@ footer a:hover{color:var(--red)}
 
 <footer><div class="wrap">
   <p>
-    <a href="/terms-policy.html">Terms &amp; Policy</a> &middot;
-    <a href="/cdn-cgi/l/email-protection#63101613130c111723010c1609060610130c1117104d000c0e"><span class="__cf_email__" data-cfemail="6d1e181d1d021f192d0f02180708081e1d021f191e430e0200">[email&#160;protected]</span></a>
+    <a href="/terms-policy.html">Terms &amp; Policy</a>
   </p>
-  <p style="margin:10px 0">Betting involves financial risk and is intended for adults only.</p>
+  <p style="margin:10px 0">25+ only. Betting involves risk.</p>
 </div></footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module">
+<script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js';
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js';
 
@@ -590,10 +498,153 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+const VIP_API = '/api/vip';
 const PASS_API = '/api/pass';
 
 /* =========================================================
-   PAYMENT FLOW & REGIONAL PRICING
+   FIREBASE AUTH LINK
+   ========================================================= */
+onAuthStateChanged(auth, user => {
+  const authLink = document.getElementById('authLink');
+  if (user) {
+    authLink.textContent = 'My account';
+    authLink.href = '/profile.html';
+  } else {
+    authLink.textContent = 'Sign in';
+    authLink.href = '/signin.html';
+  }
+});
+
+/* =========================================================
+   OLD PASS RESEND FORM
+   ========================================================= */
+document.getElementById('oldResendForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const phoneInput = document.getElementById('oldResendPhone');
+  const alertEl = document.getElementById('oldResendAlert');
+  const btn = e.target.querySelector('button');
+  
+  const raw = phoneInput.value.trim();
+  if (!raw) return;
+
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  
+  try {
+    const res = await fetch(PASS_API + '/resend', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone: raw })
+    });
+    const data = await res.json();
+    alertEl.textContent = data.message || 'If that number has an active pass, we have sent the link.';
+    alertEl.style.display = 'block';
+    phoneInput.value = '';
+  } catch (err) {
+    alertEl.textContent = 'Network error. Please try again.';
+    alertEl.style.color = 'var(--red)';
+    alertEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Resend';
+  }
+});
+
+/* =========================================================
+   CALENDAR LOGIC (VIP)
+   ========================================================= */
+let calGroup = 'odd2';
+let calDate = new Date();
+let calData = {};
+
+const calGrid = document.getElementById('calGrid');
+const calMonth = document.getElementById('calMonth');
+const calTotals = document.getElementById('calTotals');
+
+document.querySelectorAll('.cal-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cal-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    calGroup = btn.dataset.group;
+    loadResults();
+  });
+});
+
+document.getElementById('calPrev').addEventListener('click', () => {
+  calDate.setMonth(calDate.getMonth() - 1);
+  loadResults();
+});
+document.getElementById('calNext').addEventListener('click', () => {
+  calDate.setMonth(calDate.getMonth() + 1);
+  loadResults();
+});
+
+async function loadResults() {
+  calGrid.innerHTML = '<div class="skeleton" style="height:200px;grid-column:1/-1;"></div>';
+  calTotals.innerHTML = '';
+  
+  const y = calDate.getFullYear();
+  const m = String(calDate.getMonth() + 1).padStart(2, '0');
+  const monthStr = `${y}-${m}`;
+  
+  const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  calMonth.textContent = `${monthNames[calDate.getMonth()]} ${y}`;
+
+  try {
+    const res = await fetch(`${VIP_API}/results?group_code=${calGroup}&month=${monthStr}`);
+    const data = await res.json();
+    calData = data.days || {};
+    renderCalendar(y, m, data.totals);
+  } catch (err) {
+    calGrid.innerHTML = '<div style="color:var(--red);text-align:center;grid-column:1/-1;">Failed to load results.</div>';
+  }
+}
+
+function renderCalendar(year, month, totals) {
+  const firstDay = new Date(year, month - 1, 1).getDay(); // 0 = Sun, 1 = Mon
+  const daysInMonth = new Date(year, month, 0).getDate();
+  
+  let html = '';
+  const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  dayNames.forEach(d => html += `<div class="cal-day-name">${d}</div>`);
+  
+  // Empty slots before 1st
+  for (let i = 0; i < firstDay; i++) {
+    html += `<div class="cal-day empty"></div>`;
+  }
+  
+  // Days
+  for (let i = 1; i <= daysInMonth; i++) {
+    const dayStr = String(i).padStart(2, '0');
+    const dateStr = `${year}-${month}-${dayStr}`;
+    const status = calData[dateStr] || '';
+    
+    let cls = 'cal-day';
+    let label = i;
+    
+    if (status === 'win') cls += ' win';
+    else if (status === 'loss') cls += ' loss';
+    else if (status === 'void') cls += ' void';
+    
+    html += `<div class="${cls}">${label}</div>`;
+  }
+  
+  calGrid.innerHTML = html;
+  
+  if (totals) {
+    calTotals.innerHTML = `
+      <span style="color:var(--green)">WIN: ${totals.win}</span>
+      <span style="color:#ff6767">LOSS: ${totals.loss}</span>
+      <span style="color:#5aa8f0">VOID: ${totals.void}</span>
+    `;
+  }
+}
+
+loadResults();
+
+
+/* =========================================================
+   VIP PAYMENT MODAL LOGIC
    ========================================================= */
 const payModal = document.getElementById('payModal');
 const payClose = document.getElementById('payClose');
@@ -601,26 +652,86 @@ const payStatePay = document.getElementById('payStatePay');
 const payStateVerify = document.getElementById('payStateVerify');
 const payStateDone = document.getElementById('payStateDone');
 const payPhone = document.getElementById('payPhone');
-const payPhoneHint = document.getElementById('payPhoneHint');
+const payPackageSelect = document.getElementById('payPackage');
 const payBtn = document.getElementById('payBtn');
 const payAlert = document.getElementById('payAlert');
-const payPrice = document.getElementById('payPrice');
 const payBtnAmount = document.getElementById('payBtnAmount');
-const payHours = document.getElementById('payHours');
-const payDisclaimer = document.getElementById('payDisclaimer');
-const dailyPriceDisplay = document.getElementById('dailyPriceDisplay');
 
-let passInfo = { price_ug: 2000, price_usd: 1.0, price: 2000, pass_hours: 24, disclaimer: '18+ only. Betting involves risk.' };
-let payRegion = 'ug';
-let pollingActive = false;
+const PRICES = {
+  odd2: 20000,
+  odd3: 25000,
+  odd5: 30000,
+  daily: 3000,
+  monthly: 50000
+};
 
-function fmtPrice(region) {
-  if (region === 'intl') {
-    const usd = Number(passInfo.price_usd != null ? passInfo.price_usd : 1.0);
-    return 'USD ' + usd.toFixed(2);
-  }
-  const ugx = Number(passInfo.price_ug != null ? passInfo.price_ug : (passInfo.price || 2000));
-  return 'UGX ' + ugx.toLocaleString('en-US');
+// All Access toggle logic
+const btnDaily = document.getElementById('btnDaily');
+const btnMonthly = document.getElementById('btnMonthly');
+const allAccessPrice = document.getElementById('allAccessPrice');
+const allAccessDuration = document.getElementById('allAccessDuration');
+const btnAllAccess = document.getElementById('btnAllAccess');
+let allAccessMode = 'daily';
+
+btnDaily.addEventListener('click', () => {
+  allAccessMode = 'daily';
+  btnDaily.classList.add('active');
+  btnMonthly.classList.remove('active');
+  allAccessPrice.textContent = 'UGX 3,000';
+  allAccessDuration.textContent = 'Valid for 24 hours';
+  btnAllAccess.textContent = 'Select Daily';
+  btnAllAccess.dataset.package = 'daily';
+});
+
+btnMonthly.addEventListener('click', () => {
+  allAccessMode = 'monthly';
+  btnMonthly.classList.add('active');
+  btnDaily.classList.remove('active');
+  allAccessPrice.textContent = 'UGX 50,000';
+  allAccessDuration.textContent = 'Valid for 30 days';
+  btnAllAccess.textContent = 'Select Monthly';
+  btnAllAccess.dataset.package = 'monthly';
+});
+
+// Open Modal
+document.querySelectorAll('[data-open-pay]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    const pkg = el.dataset.package || 'odd2';
+    payPackageSelect.value = pkg;
+    updatePayAmount();
+    setPayState('pay');
+    payModal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+// Close Modal
+payClose.addEventListener('click', () => {
+  payModal.classList.remove('show');
+  document.body.style.overflow = '';
+});
+
+// Update amount when dropdown changes
+payPackageSelect.addEventListener('change', updatePayAmount);
+
+function updatePayAmount() {
+  const pkg = payPackageSelect.value;
+  const price = PRICES[pkg] || 0;
+  payBtnAmount.textContent = 'UGX ' + price.toLocaleString('en-US');
+}
+
+function setPayState(state) {
+  payStatePay.classList.add('hidden');
+  payStateVerify.classList.add('hidden');
+  payStateDone.classList.add('hidden');
+  payAlert.classList.add('hidden');
+  
+  if (state === 'pay') payStatePay.classList.remove('hidden');
+  if (state === 'verify') payStateVerify.classList.remove('hidden');
+  if (state === 'done') payStateDone.classList.remove('hidden');
+  
+  payClose.style.display = state === 'pay' ? 'flex' : 'none';
 }
 
 function showPayAlert(msg, kind) {
@@ -628,30 +739,6 @@ function showPayAlert(msg, kind) {
   payAlert.className = 'pay-alert ' + (kind === 'ok' ? 'ok' : 'err');
   payAlert.classList.remove('hidden');
 }
-function hidePayAlert() {
-  payAlert.classList.add('hidden');
-}
-
-function setPayState(state) {
-  payStatePay.classList.add('hidden');
-  payStateVerify.classList.add('hidden');
-  payStateDone.classList.add('hidden');
-  if (state === 'pay') payStatePay.classList.remove('hidden');
-  if (state === 'verify') payStateVerify.classList.remove('hidden');
-  if (state === 'done') payStateDone.classList.remove('hidden');
-  payClose.style.display = state === 'pay' ? 'flex' : 'none';
-}
-
-function openPayModal() {
-  payModal.classList.add('show');
-  document.body.style.overflow = 'hidden';
-}
-function closePayModal() {
-  payModal.classList.remove('show');
-  document.body.style.overflow = '';
-}
-
-payClose.addEventListener('click', closePayModal);
 
 function normalizePhone(input) {
   let d = String(input || '').replace(/\D/g, '');
@@ -660,83 +747,14 @@ function normalizePhone(input) {
   return /^7\d{8}$/.test(d) ? d : null;
 }
 
-function normalizeIntlPhone(input) {
-  let d = String(input || '').replace(/\D/g, '');
-  if (d.startsWith('00')) d = d.slice(2);
-  if (d.startsWith('0')) return null;
-  if (d.length >= 8 && d.length <= 15) return d;
-  return null;
-}
-
-function getPhoneForRegion(raw, region) {
-  if (region === 'intl') {
-    return normalizeIntlPhone(raw);
-  }
-  return normalizePhone(raw);
-}
-
-function updateModalForRegion() {
-  const currentPriceStr = fmtPrice(payRegion);
-  payPrice.textContent = currentPriceStr;
-  payBtnAmount.textContent = currentPriceStr;
-  hidePayAlert();
-
-  if (payRegion === 'intl') {
-    payPhone.placeholder = '+1 415 555 0123';
-    payPhone.maxLength = 20;
-    payPhoneHint.textContent = 'Include your country code. The pass link is sent here by SMS. Delivery depends on your network.';
-  } else {
-    payPhone.placeholder = '0772 123 456';
-    payPhone.maxLength = 16;
-    payPhoneHint.textContent = 'Ugandan MTN or Airtel number. The pass link is sent here by SMS.';
-  }
-}
-
-document.querySelectorAll('.pay-region-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.pay-region-tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    payRegion = tab.getAttribute('data-region');
-    updateModalForRegion();
-  });
-});
-
-async function loadPassInfo() {
-  try {
-    const res = await fetch(PASS_API + '/info');
-    if (!res.ok) throw new Error('info failed');
-    const data = await res.json();
-    if (data) {
-      if (typeof data.price_ug !== 'undefined') passInfo.price_ug = Number(data.price_ug);
-      if (typeof data.price_usd !== 'undefined') passInfo.price_usd = Number(data.price_usd);
-      if (typeof data.price !== 'undefined') {
-        passInfo.price = Number(data.price);
-        if (typeof data.price_ug === 'undefined') passInfo.price_ug = Number(data.price);
-      }
-      if (typeof data.pass_hours !== 'undefined') passInfo.pass_hours = Number(data.pass_hours);
-      if (data.disclaimer) passInfo.disclaimer = data.disclaimer;
-    }
-  } catch (e) {}
-
-  if (dailyPriceDisplay) {
-    dailyPriceDisplay.textContent = 'UGX ' + Number(passInfo.price_ug || 2000).toLocaleString('en-US');
-  }
-  payHours.textContent = String(passInfo.pass_hours);
-  if (payDisclaimer) payDisclaimer.textContent = passInfo.disclaimer;
-  updateModalForRegion();
-}
-
 payBtn.addEventListener('click', async () => {
-  hidePayAlert();
+  payAlert.classList.add('hidden');
   const raw = payPhone.value.trim();
-  const phone = getPhoneForRegion(raw, payRegion);
-  
+  const phone = normalizePhone(raw);
+  const pkg = payPackageSelect.value;
+
   if (!phone) {
-    if (payRegion === 'intl') {
-      showPayAlert('Enter a valid number with country code, e.g. +1 415 555 0123.');
-    } else {
-      showPayAlert('Enter a valid Ugandan number, e.g. 0772123456.');
-    }
+    showPayAlert('Enter a valid Ugandan number, e.g. 0772123456.', 'err');
     payPhone.focus();
     return;
   }
@@ -746,10 +764,10 @@ payBtn.addEventListener('click', async () => {
   payBtn.innerHTML = 'Starting payment...';
 
   try {
-    const res = await fetch(PASS_API + '/start', {
+    const res = await fetch(VIP_API + '/start', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ phone, region: payRegion })
+      body: JSON.stringify({ phone, package: pkg })
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.redirect_url) {
@@ -757,162 +775,56 @@ payBtn.addEventListener('click', async () => {
     }
     window.location.href = data.redirect_url;
   } catch (err) {
-    showPayAlert(err.message || 'Network error. Please try again.');
+    showPayAlert(err.message || 'Network error. Please try again.', 'err');
     payBtn.disabled = false;
     payBtn.innerHTML = originalLabel;
   }
 });
 
-document.getElementById('resendLink').addEventListener('click', async (e) => {
-  e.preventDefault();
-  hidePayAlert();
-  const raw = payPhone.value.trim();
-  const phone = getPhoneForRegion(raw, payRegion);
-  if (!phone) {
-    showPayAlert('Enter the phone number you paid with, then tap Resend.');
-    payPhone.focus();
+
+/* =========================================================
+   RETURNING PASS BUYER POLLER (Legacy)
+   ========================================================= */
+async function checkPendingPassOrder() {
+  const params = new URLSearchParams(window.location.search);
+  const orderId = params.get('pass_order');
+  const box = document.getElementById('passPendingBox');
+
+  if (!orderId) {
+    box.classList.add('hidden');
     return;
   }
-  try {
-    const res = await fetch(PASS_API + '/resend', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ phone, region: payRegion })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || 'Could not send link.');
-    showPayAlert(data.message || 'If that number has an active pass, the link has been sent by SMS.', 'ok');
-  } catch (err) {
-    showPayAlert(err.message || 'Network error. Please try again.');
-  }
-});
 
-async function pollOrderStatus(orderId) {
-  if (pollingActive) return;
-  pollingActive = true;
-  setPayState('verify');
-  openPayModal();
+  box.classList.remove('hidden');
 
   const maxAttempts = 60;
   for (let i = 0; i < maxAttempts; i++) {
     try {
       const res = await fetch(PASS_API + '/status?order=' + encodeURIComponent(orderId));
       const data = await res.json().catch(() => ({}));
+      
       if (data && data.status === 'paid' && data.pass) {
-        pollingActive = false;
-        setPayState('done');
         try { history.replaceState({}, '', '/'); } catch (_) {}
+        box.innerHTML = '<i class="fa-solid fa-check" style="color:var(--green)"></i> Payment confirmed! Redirecting...';
         setTimeout(() => {
           window.location.href = '/pass.html?p=' + encodeURIComponent(data.pass);
         }, 1200);
         return;
       }
       if (data && data.status === 'failed') {
-        pollingActive = false;
-        setPayState('pay');
-        showPayAlert('Payment failed or was cancelled. You can try again.');
         try { history.replaceState({}, '', '/'); } catch (_) {}
+        box.innerHTML = '<span style="color:var(--red)">Payment failed or cancelled.</span>';
         return;
       }
     } catch (_) {}
     await new Promise(r => setTimeout(r, 2000));
   }
-
-  pollingActive = false;
-  setPayState('pay');
-  showPayAlert('Payment is taking longer than expected. If you were charged, check your SMS for the link or use "Resend my link".');
-  try { history.replaceState({}, '', '/'); } catch (_) {}
+  
+  box.innerHTML = '<span style="color:var(--amber)">Payment is taking longer than expected. Check your SMS later.</span>';
 }
 
-async function initPaymentModal() {
-  await loadPassInfo();
-  const params = new URLSearchParams(window.location.search);
-  const orderId = params.get('pass_order');
-  if (orderId) {
-    pollOrderStatus(orderId);
-  } else {
-    // Automatically trigger payment popup on initial page load if no pass_order redirect is present
-    setPayState('pay');
-    openPayModal();
-  }
-}
+checkPendingPassOrder();
 
-document.querySelectorAll('[data-open-pay]').forEach(el => {
-  el.addEventListener('click', (e) => { e.preventDefault(); setPayState('pay'); openPayModal(); });
-});
-
-/* =========================================================
-   PAGE DATA (tracker)
-   ========================================================= */
-function money(n){ return 'UGX ' + Math.round(n).toLocaleString('en-US'); }
-function timeAgo(iso){
-  if(!iso) return '';
-  const mins = Math.floor((Date.now() - new Date(iso).getTime())/60000);
-  if(mins<60) return mins+'m ago';
-  const h = Math.floor(mins/60);
-  if(h<24) return h+'h ago';
-  return Math.floor(h/24)+'d ago';
-}
-function pickProfit(p){
-  const odds = parseFloat(p.result?.odds);
-  const stake = parseFloat(p.result?.stake);
-  if (isNaN(odds) || isNaN(stake)) return 0;
-  if (p.result?.outcome === 'won') return stake * (odds - 1);
-  if (p.result?.outcome === 'lost') return -stake;
-  return 0;
-}
-
-onAuthStateChanged(auth, user => {
-  const authLink = document.getElementById('authLink');
-  const navAccount = document.getElementById('navAccount');
-  if (user) {
-    authLink.textContent = 'My account';
-    authLink.href = '/profile.html';
-    if (navAccount) navAccount.href = '/profile.html';
-  }
-  loadTrackerData(!!user);
-});
-
-async function loadTrackerData(){
-  try {
-    const headers = {};
-    if (auth.currentUser) headers.Authorization = `Bearer ${await auth.currentUser.getIdToken()}`;
-    const r = await fetch('/api/posts', { headers });
-    const data = await r.json();
-    renderTracker(data.posts || []);
-  } catch (err) {
-    const el = document.getElementById('trackerSkel');
-    if (el) el.classList.add('hidden');
-  }
-}
-
-function renderTracker(posts){
-  const skel = document.getElementById('trackerSkel');
-  if (skel) skel.classList.add('hidden');
-  const box = document.getElementById('trackerBox');
-  if (!box) return;
-  box.classList.remove('hidden');
-  const picks = posts.filter(p => p.type === 'pick' && p.result).slice(0, 8);
-  if (!picks.length) { box.innerHTML = `<div class="card" style="padding:20px">No results recorded yet.</div>`; return; }
-
-  let running = 0;
-  const rows = picks.slice().reverse().map(p => {
-    const profit = pickProfit(p);
-    running += profit;
-    const o = p.result.outcome || 'pending';
-    const cls = o === 'won' ? 'win' : o === 'lost' ? 'loss' : 'pending';
-    return `<tr>
-      <td>${timeAgo(p.createdAt)}</td>
-      <td>${escapeHtml(String(p.result.odds ?? '—'))}</td>
-      <td>${escapeHtml(String(p.result.stake ?? '—'))}</td>
-      <td class="${cls}">${o.toUpperCase()}</td>
-      <td class="${profit >= 0 ? 'win' : 'loss'}">${profit ? (profit>0?'+':'') + Math.round(profit).toLocaleString('en-US') : '—'}</td>
-      <td>${Math.round(running).toLocaleString('en-US')}</td>
-    </tr>`;
-  }).reverse().join('');
-
-  box.innerHTML = `<table><thead><tr><th>When</th><th>Odds</th><th>Stake</th><th>Result</th><th>P/L</th><th>Cumulative</th></tr></thead><tbody>${rows}</tbody></table>`;
-}
 
 /* =========================================================
    COOKIE BANNER
@@ -924,222 +836,6 @@ if (acceptCookie) acceptCookie.addEventListener('click', () => { localStorage.se
 const rejectCookie = document.getElementById('rejectCookie');
 if (rejectCookie) rejectCookie.addEventListener('click', () => { localStorage.setItem('cookieConsent','rejected'); banner.classList.remove('show'); });
 
-/* =========================================================
-   PREDICTIONS AND ODDS MODULE
-   ========================================================= */
-const fxBody = document.getElementById('fx-body');
-const fxQ = document.getElementById('fx-q');
-const predHeading = document.getElementById('pred-heading');
-const topToggle = document.getElementById('top-toggle');
-const tabBtns = document.querySelectorAll('#predictions [id^="tab-"]');
-let allMatches = [];
-let currentTab = 'today';
-let topOnly = true;
-let loadId = 0;
-
-function escapeHtml(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-function fxInitials(name) {
-  const t = String(name || '').replace(/\sW$/, '').trim();
-  return (t.slice(0, 2) || '??').toUpperCase();
-}
-function fxLogo(url, name) {
-  const ini = escapeHtml(fxInitials(name));
-  if (url) return `<img src="${escapeHtml(url)}" alt="" class="team-logo" loading="lazy" data-ini="${ini}">`;
-  return `<div class="team-no-logo">${ini}</div>`;
-}
-function fxArrow(dir) {
-  if (dir === 'up') return '<span class="tri-up"></span>';
-  if (dir === 'down') return '<span class="tri-down"></span>';
-  return '';
-}
-function fxOdd(val, dir) {
-  const n = parseFloat(val);
-  if (isNaN(n)) return '-';
-  return n.toFixed(2) + fxArrow(dir);
-}
-
-async function fetchPredData(tab, silent = false) {
-  const myId = ++loadId;
-  if (!silent && fxBody) fxBody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:40px;color:var(--muted)">Loading predictions...</td></tr>';
-  let list = [];
-  try {
-    const res = await fetch('/api/feed/matches?day=' + encodeURIComponent(tab));
-    if (!res.ok) throw new Error('feed ' + res.status);
-    const data = await res.json();
-    list = data.matches || [];
-  } catch (err) {
-    if (silent) return;
-    if (myId === loadId && fxBody) {
-      fxBody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:40px;color:var(--muted)">Could not load predictions. <button onclick="fetchPredData('${tab}')" class="btn btn-outline" style="padding:4px 10px;font-size:11px;margin-left:8px;">Retry</button></td></tr>`;
-    }
-    return;
-  }
-  if (myId !== loadId) return;
-  allMatches = list;
-  renderPredictions();
-}
-window.fetchPredData = fetchPredData;
-
-function renderPredictions() {
-  if (!fxBody) return;
-  const q = (fxQ ? fxQ.value : '').toLowerCase();
-  
-  const matchesQ = (m) => !q ||
-    String(m.home || '').toLowerCase().includes(q) ||
-    String(m.away || '').toLowerCase().includes(q) ||
-    String(m.league_name || '').toLowerCase().includes(q) ||
-    String(m.league_tag || '').toLowerCase().includes(q);
-
-  const hasTop = allMatches.some((m) => m.top);
-  const useTop = topOnly && hasTop;
-  const filtered = allMatches.filter((m) => (!useTop || m.top) && matchesQ(m));
-  const note = topOnly && !hasTop && allMatches.length
-    ? `<tr><td colspan="10" style="background:#1a140a;color:#ffb020;text-align:center;padding:8px;font-size:11px;">No top-league matches, showing all leagues</td></tr>`
-    : '';
-
-  if (!filtered.length) {
-    fxBody.innerHTML = note + `<tr><td colspan="10" style="text-align:center;padding:40px;color:var(--muted)">No predictions found for this filter.</td></tr>`;
-    return;
-  }
-
-  // Group by league & sort top leagues first
-  const grouped = {};
-  filtered.forEach(m => {
-    const lName = m.league_name || m.league_tag || 'OTHER LEAGUES';
-    if (!grouped[lName]) grouped[lName] = { top: !!m.top, flag: m.flag_url, matches: [] };
-    grouped[lName].matches.push(m);
-  });
-
-  const sortedLeagues = Object.entries(grouped).sort((a, b) => {
-    if (a[1].top && !b[1].top) return -1;
-    if (!a[1].top && b[1].top) return 1;
-    return a[0].localeCompare(b[0]);
-  });
-
-  let html = '';
-  sortedLeagues.forEach(([title, group]) => {
-    const flag = group.flag ? `<img src="${escapeHtml(group.flag)}" class="league-flag" alt="">` : '';
-    html += `<tr class="league-row"><td colspan="10">${flag}<span class="league-name">${escapeHtml(title)}</span></td></tr>`;
-
-    const validMatches = group.matches.filter(m => (Number(m.prob_home) || Number(m.prob_draw) || Number(m.prob_away)) || m.predicted_score);
-    const emptyMatches = group.matches.filter(m => !((Number(m.prob_home) || Number(m.prob_draw) || Number(m.prob_away)) || m.predicted_score));
-
-    [...validMatches, ...emptyMatches].forEach(m => {
-      let timeStr = '', dateStr = '';
-      if (m.kickoff_utc) {
-        const d = new Date(m.kickoff_utc);
-        timeStr = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Africa/Kampala' });
-        dateStr = d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'Africa/Kampala' });
-      }
-
-      const p1 = Number(m.prob_home) || 0;
-      const pX = Number(m.prob_draw) || 0;
-      const p2 = Number(m.prob_away) || 0;
-      const pMax = Math.max(p1, pX, p2);
-
-      let pickCls = 'pick-val';
-      if (m.status === 'FT' || m.status === 'Pen. FT') {
-        const sc = String(m.live_score || '').split('-');
-        if (sc.length === 2) {
-          const sh = Number(sc[0]), sa = Number(sc[1]);
-          const actual = sh > sa ? '1' : sa > sh ? '2' : 'X';
-          pickCls += String(m.pick) === actual ? ' pick-correct' : ' pick-wrong';
-        }
-      }
-
-      const mv = m.odds_movement || [];
-      const hasOdds = m.odds_home != null || m.odds_draw != null || m.odds_away != null;
-      const oddsCell = hasOdds
-        ? `${fxOdd(m.odds_home, mv[0])} / ${fxOdd(m.odds_draw, mv[1])} / ${fxOdd(m.odds_away, mv[2])}`
-        : '<span style="color:var(--muted)">-</span>';
-      const cs = m.predicted_score ? escapeHtml(m.predicted_score) : '-';
-      const goals = m.avg_goals != null ? escapeHtml(m.avg_goals) : '-';
-
-      html += `<tr>
-        <td class="col-time"><div class="time-box"><span class="time-val">${escapeHtml(timeStr)}</span><span class="time-date">${escapeHtml(dateStr)}</span></div></td>
-        <td class="col-match"><div class="match-box">
-          <div class="match-team match-home"><span>${escapeHtml(m.home)}</span>${fxLogo(m.home_logo, m.home)}</div>
-          <div class="match-vs">vs</div>
-          <div class="match-team match-away">${fxLogo(m.away_logo, m.away)}<span>${escapeHtml(m.away)}</span></div>
-        </div></td>
-        <td class="prob-val ${p1 === pMax && pMax > 0 ? 'prob-high' : ''}">${p1}%</td>
-        <td class="prob-val ${pX === pMax && pMax > 0 ? 'prob-high' : ''}">${pX}%</td>
-        <td class="prob-val ${p2 === pMax && pMax > 0 ? 'prob-high' : ''}">${p2}%</td>
-        <td class="${pickCls}">${escapeHtml(m.pick || '-')}</td>
-        <td class="hide-sm" style="font-weight:700">${goals}</td>
-        <td class="hide-sm cs-val">${cs}</td>
-        <td><div class="res-score">${escapeHtml(m.live_score || '-')}</div><div class="res-stat">${escapeHtml(m.status || '')}</div></td>
-        <td class="hide-sm odds-val">${oddsCell}</td>
-      </tr>`;
-    });
-  });
-  fxBody.innerHTML = note + html;
-}
-
-function updatePredHeading(tab) {
-  if (!predHeading) return;
-  if (tab === 'all') { predHeading.textContent = 'Predictions and odds - All matches'; return; }
-  if (tab === 'week') { predHeading.textContent = 'Predictions and odds - This week'; return; }
-  const d = new Date(Date.now() + (tab === 'tomorrow' ? 86400000 : 0));
-  const tz = { timeZone: 'Africa/Kampala' };
-  const dayNum = Number(d.toLocaleDateString('en-US', { ...tz, day: 'numeric' }));
-  const month = d.toLocaleDateString('en-US', { ...tz, month: 'long' });
-  const year = d.toLocaleDateString('en-US', { ...tz, year: 'numeric' });
-  const weekday = d.toLocaleDateString('en-US', { ...tz, weekday: 'long' });
-  const suffix = ['th', 'st', 'nd', 'rd'][(dayNum % 10 > 3 || Math.floor(dayNum % 100 / 10) === 1) ? 0 : dayNum % 10];
-  const capTab = tab.charAt(0).toUpperCase() + tab.slice(1);
-  predHeading.textContent = `Predictions and odds - ${capTab} (${weekday}, ${month} ${dayNum}${suffix}, ${year})`;
-}
-
-tabBtns.forEach((b) => {
-  b.addEventListener('click', () => {
-    tabBtns.forEach((x) => x.classList.remove('active'));
-    b.classList.add('active');
-    currentTab = b.id.replace('tab-', '');
-    updatePredHeading(currentTab);
-    fetchPredData(currentTab);
-  });
-});
-
-if (topToggle) {
-  topToggle.addEventListener('click', () => {
-    topOnly = !topOnly;
-    topToggle.classList.toggle('active', topOnly);
-    topToggle.textContent = topOnly ? 'Top leagues' : 'All leagues';
-    renderPredictions();
-  });
-}
-if (fxQ) fxQ.addEventListener('input', renderPredictions);
-
-if (fxBody) {
-  fxBody.addEventListener('error', (e) => {
-    const el = e.target;
-    if (!el || el.tagName !== 'IMG') return;
-    if (el.classList.contains('team-logo')) {
-      const d = document.createElement('div');
-      d.className = 'team-no-logo';
-      d.textContent = el.getAttribute('data-ini') || '?';
-      el.replaceWith(d);
-    } else {
-      el.remove();
-    }
-  }, true);
-}
-
-// 60-second silent auto refresh while visible
-setInterval(() => {
-  if (document.visibilityState === 'visible') {
-    fetchPredData(currentTab, true);
-  }
-}, 60000);
-
-updatePredHeading('today');
-fetchPredData('today');
-initPaymentModal();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"71d3db8a576a464d96de6bbd6617603c","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"71d3db8a576a464d96de6bbd6617603c","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
-</html>
+ </html>
