@@ -288,6 +288,24 @@ footer a:hover{color:var(--red)}
   padding:3px 8px;font-size:.75rem;font-weight:700;
 }
 
+.odds-switch-wrap{
+  display:flex;flex-direction:column;gap:8px;margin-bottom:14px;max-width:100%;
+}
+.odds-market-row,.odds-line-row{
+  display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;max-width:100%;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+}
+.odds-market-btn,.odds-line-btn{
+  flex:0 0 auto;background:#1a1a1a;border:1px solid #2a2a2a;color:#aaa;
+  padding:7px 12px;cursor:pointer;font-family:var(--font-display);font-weight:700;
+  text-transform:uppercase;font-size:.75rem;letter-spacing:.03em;white-space:nowrap;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.odds-market-btn:hover,.odds-line-btn:hover{border-color:#444;color:#fff}
+.odds-market-btn.active,.odds-line-btn.active{
+  background:var(--red);border-color:var(--red);color:#fff;
+}
+
 .odds-list{display:flex;flex-direction:column;gap:12px}
 
 .odds-card{
@@ -323,6 +341,8 @@ footer a:hover{color:var(--red)}
 }
 
 .odds-best-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.odds-best-cols.cols-2{grid-template-columns:repeat(2,1fr)}
+.odds-best-cols.cols-3{grid-template-columns:repeat(3,1fr)}
 .odds-col-box{
   background:#090909;border:1px solid var(--line);padding:6px 4px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;
@@ -331,6 +351,11 @@ footer a:hover{color:var(--red)}
 .odds-best-val{font-size:.98rem;font-weight:900;color:#fff;line-height:1.1}
 .odds-bk-logo{height:22px;max-width:64px;width:auto;object-fit:contain;display:block}
 .odds-bk-text{font-size:.68rem;color:#bbb;font-weight:700;line-height:1.1;word-break:break-word}
+.odds-bk-count{font-size:.65rem;color:var(--muted);font-weight:600;line-height:1.1}
+.odds-no-market{
+  background:#090909;border:1px solid var(--line);padding:12px 10px;
+  color:var(--muted);font-size:.78rem;font-weight:600;text-align:center;
+}
 
 .odds-expand{
   display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
@@ -359,6 +384,10 @@ footer a:hover{color:var(--red)}
 .pay-modal .pay-cta{margin-top:6px}
 @media(max-width:600px){
   .odds-main-row{grid-template-columns:1fr;gap:10px}
+  .odds-best-cols{gap:4px}
+  .odds-col-box{padding:5px 2px}
+  .odds-best-val{font-size:.88rem}
+  .odds-bk-logo{max-width:48px;height:18px}
   .odds-card{padding:12px}
   .pay-modal{padding:20px 14px 16px}
   .pay-modal .pay-header h2{font-size:1.2rem}
@@ -398,7 +427,7 @@ footer a:hover{color:var(--red)}
   <div class="section-head">
     <div class="eyebrow">Market Tracker</div>
     <h2>Live Odds Comparison</h2>
-    <p>Compare match prices across bookmakers. Tap any match to view full odds.</p>
+    <p>Compare 1X2, Over/Under, GG/NG and Double Chance prices across bookmakers. Tap any match to view full odds.</p>
   </div>
 
   <div class="odds-notice" role="status" aria-live="polite">
@@ -412,6 +441,8 @@ footer a:hover{color:var(--red)}
     <span id="oddsUpdatedText">Updating odds...</span>
     <span id="oddsStaleNote" class="odds-stale-note hidden">Odds may be out of date</span>
   </div>
+
+  <div id="oddsMarketSwitch" class="odds-switch-wrap hidden"></div>
 
   <div id="oddsContainer" class="odds-list">
     <div class="skeleton" style="height:120px;"></div>
@@ -1024,7 +1055,40 @@ const BOOK_LOGO_BASE = '/';
 const oddsContainer = document.getElementById('oddsContainer');
 const oddsUpdatedText = document.getElementById('oddsUpdatedText');
 const oddsStaleNote = document.getElementById('oddsStaleNote');
+const oddsMarketSwitch = document.getElementById('oddsMarketSwitch');
 const expandedMatchIds = new Set();
+
+const OU_LINES = ['1.5', '2.5', '3.5', '4.5'];
+const MARKET_STORAGE_KEY = 'oddsSelectedMarket';
+const LINE_STORAGE_KEY = 'oddsSelectedOuLine';
+
+function readStoredMarketState() {
+  let market = '1x2';
+  let line = '2.5';
+  try {
+    const savedM = sessionStorage.getItem(MARKET_STORAGE_KEY);
+    if (savedM === '1x2' || savedM === 'ou' || savedM === 'btts' || savedM === 'dc') {
+      market = savedM;
+    }
+    const savedL = sessionStorage.getItem(LINE_STORAGE_KEY);
+    if (savedL && OU_LINES.includes(savedL)) {
+      line = savedL;
+    }
+  } catch (_) {}
+  return { market, line };
+}
+
+const initialMarketState = readStoredMarketState();
+let selectedMarket = initialMarketState.market;
+let selectedOuLine = initialMarketState.line;
+let latestUpcomingMatches = [];
+
+function saveMarketState() {
+  try {
+    sessionStorage.setItem(MARKET_STORAGE_KEY, selectedMarket);
+    sessionStorage.setItem(LINE_STORAGE_KEY, selectedOuLine);
+  } catch (_) {}
+}
 
 function formatBookmakerLogoFile(name) {
   const clean = String(name || '').trim();
@@ -1085,6 +1149,274 @@ function formatKampalaKickoff(isoStr) {
   return `${dayLabel} ${timeStr}`;
 }
 
+function getAvailableLines(matches) {
+  const present = new Set();
+  for (const m of (matches || [])) {
+    const ou = m?.markets?.ou;
+    if (ou && typeof ou === 'object') {
+      for (const line of OU_LINES) {
+        if (ou[line] && typeof ou[line] === 'object') {
+          present.add(line);
+        }
+      }
+    }
+  }
+  return OU_LINES.filter(l => present.has(l));
+}
+
+function getAvailableMarkets(matches, availableLines) {
+  const hasOu = Array.isArray(availableLines) && availableLines.length > 0;
+  let hasBtts = false;
+  let hasDc = false;
+  for (const m of (matches || [])) {
+    if (m?.markets?.btts && typeof m.markets.btts === 'object') hasBtts = true;
+    if (m?.markets?.dc && typeof m.markets.dc === 'object') hasDc = true;
+  }
+  const list = [{ key: '1x2', label: '1X2' }];
+  if (hasOu) list.push({ key: 'ou', label: 'Over/Under' });
+  if (hasBtts) list.push({ key: 'btts', label: 'GG/NG' });
+  if (hasDc) list.push({ key: 'dc', label: 'Double Chance' });
+  return list;
+}
+
+function syncMarketAndLineSelection(matches) {
+  const availableLines = getAvailableLines(matches);
+  const availableMarkets = getAvailableMarkets(matches, availableLines);
+
+  if (!availableMarkets.some(m => m.key === selectedMarket)) {
+    selectedMarket = '1x2';
+  }
+  if (selectedMarket === 'ou') {
+    if (!availableLines.includes(selectedOuLine)) {
+      selectedOuLine = availableLines.includes('2.5') ? '2.5' : (availableLines[0] || '2.5');
+    }
+  } else if (availableLines.length > 0 && !availableLines.includes(selectedOuLine)) {
+    selectedOuLine = availableLines.includes('2.5') ? '2.5' : availableLines[0];
+  }
+  saveMarketState();
+  return { availableMarkets, availableLines };
+}
+
+function renderMarketSwitch(matches) {
+  if (!oddsMarketSwitch) return;
+  const { availableMarkets, availableLines } = syncMarketAndLineSelection(matches);
+
+  if (!Array.isArray(matches) || matches.length === 0 || availableMarkets.length <= 1) {
+    oddsMarketSwitch.innerHTML = '';
+    oddsMarketSwitch.classList.add('hidden');
+    return;
+  }
+
+  const marketButtonsHtml = availableMarkets.map(m => {
+    const active = selectedMarket === m.key;
+    return `<button type="button" class="odds-market-btn ${active ? 'active' : ''}" data-market="${escapeHtml(m.key)}" aria-pressed="${active ? 'true' : 'false'}">${escapeHtml(m.label)}</button>`;
+  }).join('');
+
+  let lineRowHtml = '';
+  if (selectedMarket === 'ou' && availableLines.length > 0) {
+    const lineButtonsHtml = availableLines.map(line => {
+      const active = selectedOuLine === line;
+      return `<button type="button" class="odds-line-btn ${active ? 'active' : ''}" data-line="${escapeHtml(line)}" aria-pressed="${active ? 'true' : 'false'}">${escapeHtml(line)}</button>`;
+    }).join('');
+    lineRowHtml = `<div class="odds-line-row" role="group" aria-label="Over/Under line">${lineButtonsHtml}</div>`;
+  }
+
+  oddsMarketSwitch.innerHTML = `
+    <div class="odds-market-row" role="group" aria-label="Odds market">${marketButtonsHtml}</div>
+    ${lineRowHtml}
+  `;
+  oddsMarketSwitch.classList.remove('hidden');
+}
+
+function renderBestBookmakerFooter(bestObj, bookmakerCount, isNon1x2) {
+  const bk = Array.isArray(bestObj?.bookmakers) && bestObj.bookmakers.length ? bestObj.bookmakers[0] : '';
+  const logoHtml = renderBookmakerLogo(bk);
+  if (!isNon1x2) return logoHtml;
+  const countNum = Number(bookmakerCount);
+  const countLabel = Number.isFinite(countNum) && countNum >= 0 ? `${countNum} bookmakers` : '0 bookmakers';
+  return `${logoHtml}<span class="odds-bk-count">${escapeHtml(countLabel)}</span>`;
+}
+
+function getMarketView(match) {
+  if (selectedMarket === 'ou') {
+    const lineObj = match?.markets?.ou?.[selectedOuLine];
+    if (!lineObj || typeof lineObj !== 'object') {
+      return { hasData: false, colsClass: 'cols-2', boxes: [], headers: [], rowsHtml: '', emptyColspan: 3 };
+    }
+    const count = lineObj.bookmaker_count;
+    const bestOver = lineObj.best?.over || {};
+    const bestUnder = lineObj.best?.under || {};
+    const boxes = [
+      {
+        label: `Over ${selectedOuLine}`,
+        val: bestOver.odds != null ? bestOver.odds : '-',
+        footer: renderBestBookmakerFooter(bestOver, count, true)
+      },
+      {
+        label: `Under ${selectedOuLine}`,
+        val: bestUnder.odds != null ? bestUnder.odds : '-',
+        footer: renderBestBookmakerFooter(bestUnder, count, true)
+      }
+    ];
+    const rows = Array.isArray(lineObj.odds) ? lineObj.odds : [];
+    const rowsHtml = rows.map(row => {
+      const overBest = Boolean(row?.best?.over);
+      const underBest = Boolean(row?.best?.under);
+      return `
+        <tr>
+          <td>${renderBookmakerLogo(row?.bookmaker)}</td>
+          <td class="${overBest ? 'best-price' : ''}">${row?.over != null ? escapeHtml(row.over) : '-'}</td>
+          <td class="${underBest ? 'best-price' : ''}">${row?.under != null ? escapeHtml(row.under) : '-'}</td>
+        </tr>
+      `;
+    }).join('');
+    return {
+      hasData: true,
+      colsClass: 'cols-2',
+      boxes,
+      headers: ['Bookmaker', `Over ${selectedOuLine}`, `Under ${selectedOuLine}`],
+      rowsHtml,
+      emptyColspan: 3
+    };
+  }
+
+  if (selectedMarket === 'btts') {
+    const bttsObj = match?.markets?.btts;
+    if (!bttsObj || typeof bttsObj !== 'object') {
+      return { hasData: false, colsClass: 'cols-2', boxes: [], headers: [], rowsHtml: '', emptyColspan: 3 };
+    }
+    const count = bttsObj.bookmaker_count;
+    const bestYes = bttsObj.best?.yes || {};
+    const bestNo = bttsObj.best?.no || {};
+    const boxes = [
+      {
+        label: 'Yes',
+        val: bestYes.odds != null ? bestYes.odds : '-',
+        footer: renderBestBookmakerFooter(bestYes, count, true)
+      },
+      {
+        label: 'No',
+        val: bestNo.odds != null ? bestNo.odds : '-',
+        footer: renderBestBookmakerFooter(bestNo, count, true)
+      }
+    ];
+    const rows = Array.isArray(bttsObj.odds) ? bttsObj.odds : [];
+    const rowsHtml = rows.map(row => {
+      const yesBest = Boolean(row?.best?.yes);
+      const noBest = Boolean(row?.best?.no);
+      return `
+        <tr>
+          <td>${renderBookmakerLogo(row?.bookmaker)}</td>
+          <td class="${yesBest ? 'best-price' : ''}">${row?.yes != null ? escapeHtml(row.yes) : '-'}</td>
+          <td class="${noBest ? 'best-price' : ''}">${row?.no != null ? escapeHtml(row.no) : '-'}</td>
+        </tr>
+      `;
+    }).join('');
+    return {
+      hasData: true,
+      colsClass: 'cols-2',
+      boxes,
+      headers: ['Bookmaker', 'Yes', 'No'],
+      rowsHtml,
+      emptyColspan: 3
+    };
+  }
+
+  if (selectedMarket === 'dc') {
+    const dcObj = match?.markets?.dc;
+    if (!dcObj || typeof dcObj !== 'object') {
+      return { hasData: false, colsClass: 'cols-3', boxes: [], headers: [], rowsHtml: '', emptyColspan: 4 };
+    }
+    const count = dcObj.bookmaker_count;
+    const bestX1 = dcObj.best?.x1 || {};
+    const bestX12 = dcObj.best?.x12 || {};
+    const bestX2 = dcObj.best?.x2 || {};
+    const boxes = [
+      {
+        label: '1X',
+        val: bestX1.odds != null ? bestX1.odds : '-',
+        footer: renderBestBookmakerFooter(bestX1, count, true)
+      },
+      {
+        label: '12',
+        val: bestX12.odds != null ? bestX12.odds : '-',
+        footer: renderBestBookmakerFooter(bestX12, count, true)
+      },
+      {
+        label: 'X2',
+        val: bestX2.odds != null ? bestX2.odds : '-',
+        footer: renderBestBookmakerFooter(bestX2, count, true)
+      }
+    ];
+    const rows = Array.isArray(dcObj.odds) ? dcObj.odds : [];
+    const rowsHtml = rows.map(row => {
+      const x1Best = Boolean(row?.best?.x1);
+      const x12Best = Boolean(row?.best?.x12);
+      const x2Best = Boolean(row?.best?.x2);
+      return `
+        <tr>
+          <td>${renderBookmakerLogo(row?.bookmaker)}</td>
+          <td class="${x1Best ? 'best-price' : ''}">${row?.x1 != null ? escapeHtml(row.x1) : '-'}</td>
+          <td class="${x12Best ? 'best-price' : ''}">${row?.x12 != null ? escapeHtml(row.x12) : '-'}</td>
+          <td class="${x2Best ? 'best-price' : ''}">${row?.x2 != null ? escapeHtml(row.x2) : '-'}</td>
+        </tr>
+      `;
+    }).join('');
+    return {
+      hasData: true,
+      colsClass: 'cols-3',
+      boxes,
+      headers: ['Bookmaker', '1X', '12', 'X2'],
+      rowsHtml,
+      emptyColspan: 4
+    };
+  }
+
+  // Default 1X2
+  const bestH = match?.best?.h || {};
+  const bestD = match?.best?.d || {};
+  const bestA = match?.best?.a || {};
+  const boxes = [
+    {
+      label: '1',
+      val: bestH.odds != null ? bestH.odds : '-',
+      footer: renderBestBookmakerFooter(bestH, null, false)
+    },
+    {
+      label: 'X',
+      val: bestD.odds != null ? bestD.odds : '-',
+      footer: renderBestBookmakerFooter(bestD, null, false)
+    },
+    {
+      label: '2',
+      val: bestA.odds != null ? bestA.odds : '-',
+      footer: renderBestBookmakerFooter(bestA, null, false)
+    }
+  ];
+  const rows = Array.isArray(match?.odds) ? match.odds : [];
+  const rowsHtml = rows.map(row => {
+    const hBest = Boolean(row?.best?.h);
+    const dBest = Boolean(row?.best?.d);
+    const aBest = Boolean(row?.best?.a);
+    return `
+      <tr>
+        <td>${renderBookmakerLogo(row?.bookmaker)}</td>
+        <td class="${hBest ? 'best-price' : ''}">${row?.h != null ? escapeHtml(row.h) : '-'}</td>
+        <td class="${dBest ? 'best-price' : ''}">${row?.d != null ? escapeHtml(row.d) : '-'}</td>
+        <td class="${aBest ? 'best-price' : ''}">${row?.a != null ? escapeHtml(row.a) : '-'}</td>
+      </tr>
+    `;
+  }).join('');
+  return {
+    hasData: true,
+    colsClass: 'cols-3',
+    boxes,
+    headers: ['Bookmaker', '1', 'X', '2'],
+    rowsHtml,
+    emptyColspan: 4
+  };
+}
+
 function renderOddsCard(match) {
   const id = String(match.id ?? `${match.home}-${match.away}-${match.kickoff}`);
   const isExpanded = expandedMatchIds.has(id);
@@ -1093,32 +1425,35 @@ function renderOddsCard(match) {
   const headerText = kickoffLabel ? `${kickoffLabel} | ${leagueLabel}` : leagueLabel;
 
   const arbVal = match.arb_percent;
-  const arbBadge = (arbVal !== null && arbVal !== undefined && !Number.isNaN(Number(arbVal)))
+  const arbBadge = (selectedMarket === '1x2' && arbVal !== null && arbVal !== undefined && !Number.isNaN(Number(arbVal)))
     ? `<span class="odds-arb-badge">SURE BET +${escapeHtml(arbVal)}%</span>`
     : '';
 
-  const bestH = match.best?.h || {};
-  const bestD = match.best?.d || {};
-  const bestA = match.best?.a || {};
+  const view = getMarketView(match);
 
-  const bkH = Array.isArray(bestH.bookmakers) && bestH.bookmakers.length ? bestH.bookmakers[0] : '';
-  const bkD = Array.isArray(bestD.bookmakers) && bestD.bookmakers.length ? bestD.bookmakers[0] : '';
-  const bkA = Array.isArray(bestA.bookmakers) && bestA.bookmakers.length ? bestA.bookmakers[0] : '';
+  const mainBoxesHtml = view.hasData
+    ? `<div class="odds-best-cols ${view.colsClass}">
+        ${view.boxes.map(b => `
+          <div class="odds-col-box">
+            <span class="odds-col-label">${escapeHtml(b.label)}</span>
+            <span class="odds-best-val">${escapeHtml(b.val)}</span>
+            ${b.footer}
+          </div>
+        `).join('')}
+      </div>`
+    : `<div class="odds-no-market">No odds for this market yet</div>`;
 
-  const rows = Array.isArray(match.odds) ? match.odds : [];
-  const tableRowsHtml = rows.map(row => {
-    const hBest = Boolean(row.best?.h);
-    const dBest = Boolean(row.best?.d);
-    const aBest = Boolean(row.best?.a);
-    return `
-      <tr>
-        <td>${renderBookmakerLogo(row.bookmaker)}</td>
-        <td class="${hBest ? 'best-price' : ''}">${row.h != null ? escapeHtml(row.h) : '-'}</td>
-        <td class="${dBest ? 'best-price' : ''}">${row.d != null ? escapeHtml(row.d) : '-'}</td>
-        <td class="${aBest ? 'best-price' : ''}">${row.a != null ? escapeHtml(row.a) : '-'}</td>
-      </tr>
-    `;
-  }).join('');
+  const emptyRowText = selectedMarket === '1x2'
+    ? 'No bookmaker odds available.'
+    : 'No bookmaker odds available for this market.';
+
+  const tableHeadersHtml = view.hasData
+    ? view.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')
+    : '<th>Bookmaker</th>';
+
+  const tableBodyHtml = view.hasData
+    ? (view.rowsHtml || `<tr><td colspan="${view.emptyColspan}">${escapeHtml(emptyRowText)}</td></tr>`)
+    : `<tr><td colspan="1">${escapeHtml(emptyRowText)}</td></tr>`;
 
   return `
     <article class="odds-card ${isExpanded ? 'expanded' : ''}" data-match-id="${escapeHtml(id)}">
@@ -1139,37 +1474,18 @@ function renderOddsCard(match) {
           </div>
         </div>
 
-        <div class="odds-best-cols">
-          <div class="odds-col-box">
-            <span class="odds-col-label">1</span>
-            <span class="odds-best-val">${bestH.odds != null ? escapeHtml(bestH.odds) : '-'}</span>
-            ${renderBookmakerLogo(bkH)}
-          </div>
-          <div class="odds-col-box">
-            <span class="odds-col-label">X</span>
-            <span class="odds-best-val">${bestD.odds != null ? escapeHtml(bestD.odds) : '-'}</span>
-            ${renderBookmakerLogo(bkD)}
-          </div>
-          <div class="odds-col-box">
-            <span class="odds-col-label">2</span>
-            <span class="odds-best-val">${bestA.odds != null ? escapeHtml(bestA.odds) : '-'}</span>
-            ${renderBookmakerLogo(bkA)}
-          </div>
-        </div>
+        ${mainBoxesHtml}
       </div>
 
       <div class="odds-expand">
         <table class="odds-table">
           <thead>
             <tr>
-              <th>Bookmaker</th>
-              <th>1</th>
-              <th>X</th>
-              <th>2</th>
+              ${tableHeadersHtml}
             </tr>
           </thead>
           <tbody>
-            ${tableRowsHtml || '<tr><td colspan="4">No bookmaker odds available.</td></tr>'}
+            ${tableBodyHtml}
           </tbody>
         </table>
       </div>
@@ -1177,7 +1493,17 @@ function renderOddsCard(match) {
   `;
 }
 
+function rerenderMatchesList() {
+  if (!oddsContainer) return;
+  renderMarketSwitch(latestUpcomingMatches);
+  oddsContainer.innerHTML = latestUpcomingMatches.map(renderOddsCard).join('');
+}
+
 function renderOddsError() {
+  if (oddsMarketSwitch) {
+    oddsMarketSwitch.innerHTML = '';
+    oddsMarketSwitch.classList.add('hidden');
+  }
   oddsContainer.innerHTML = `
     <div class="odds-error">
       <p style="margin-bottom:10px;">Could not load live odds right now.</p>
@@ -1220,17 +1546,53 @@ async function loadLiveOdds(showSkeleton = false) {
       })
       .sort((a, b) => new Date(a.kickoff).getTime() - new Date(b.kickoff).getTime());
 
+    latestUpcomingMatches = upcoming;
+
     if (data.count === 0 || upcoming.length === 0) {
+      renderMarketSwitch([]);
       oddsContainer.innerHTML = `
         <div class="odds-empty">No matches right now. Odds refresh during the day, check back soon.</div>
       `;
       return;
     }
 
-    oddsContainer.innerHTML = upcoming.map(renderOddsCard).join('');
+    rerenderMatchesList();
   } catch (_) {
     renderOddsError();
   }
+}
+
+if (oddsMarketSwitch) {
+  oddsMarketSwitch.addEventListener('click', (e) => {
+    const marketBtn = e.target.closest('.odds-market-btn');
+    if (marketBtn) {
+      e.stopPropagation();
+      const nextMarket = marketBtn.dataset.market;
+      if (nextMarket && nextMarket !== selectedMarket) {
+        selectedMarket = nextMarket;
+        if (selectedMarket === 'ou') {
+          const lines = getAvailableLines(latestUpcomingMatches);
+          if (!lines.includes(selectedOuLine)) {
+            selectedOuLine = lines.includes('2.5') ? '2.5' : (lines[0] || '2.5');
+          }
+        }
+        saveMarketState();
+        rerenderMatchesList();
+      }
+      return;
+    }
+
+    const lineBtn = e.target.closest('.odds-line-btn');
+    if (lineBtn) {
+      e.stopPropagation();
+      const nextLine = lineBtn.dataset.line;
+      if (nextLine && nextLine !== selectedOuLine) {
+        selectedOuLine = nextLine;
+        saveMarketState();
+        rerenderMatchesList();
+      }
+    }
+  });
 }
 
 if (oddsContainer) {
