@@ -244,6 +244,126 @@ footer a:hover{color:var(--red)}
   .auth-link{padding:8px 10px;font-size:.78rem}
   .btn-tg{width:38px;height:38px}
 }
+
+/* =========================================================
+   LIVE ODDS COMPARISON (#odds) & MODAL TIDY
+   ========================================================= */
+.odds-notice{
+  display:flex;align-items:center;gap:10px;
+  background:#141005;border:1px solid rgba(255,176,32,0.4);border-left:4px solid var(--amber);
+  padding:10px 12px;margin-bottom:14px;overflow:hidden;
+}
+.odds-notice-icon{
+  color:var(--amber);font-size:1rem;flex-shrink:0;
+  animation:oddsPulse 1.8s ease-in-out infinite;
+}
+@keyframes oddsPulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.45;transform:scale(0.92)}
+}
+.odds-marquee{
+  overflow:hidden;white-space:nowrap;flex:1;min-width:0;
+}
+.odds-marquee-track{
+  display:inline-block;padding-left:100%;
+  color:#ffd27d;font-size:.82rem;font-weight:600;
+  animation:oddsMarquee 22s linear infinite;
+}
+@keyframes oddsMarquee{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-100%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .odds-notice-icon,.odds-marquee-track{animation:none!important}
+  .odds-marquee{white-space:normal}
+  .odds-marquee-track{padding-left:0}
+}
+
+.odds-meta-bar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  margin-bottom:14px;font-size:.8rem;color:var(--muted);
+}
+.odds-stale-note{
+  color:var(--amber);background:rgba(255,176,32,0.1);border:1px solid rgba(255,176,32,0.35);
+  padding:3px 8px;font-size:.75rem;font-weight:700;
+}
+
+.odds-list{display:flex;flex-direction:column;gap:12px}
+
+.odds-card{
+  background:var(--panel);border:1px solid var(--line);
+  padding:14px;cursor:pointer;transition:border-color .2s ease,background .2s ease;
+}
+.odds-card:hover,.odds-card.expanded{border-color:var(--line-hover);background:var(--panel2)}
+
+.odds-card-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line);
+  font-size:.78rem;color:var(--muted);font-weight:600;
+}
+.odds-card-meta{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.odds-arb-badge{
+  background:rgba(47,191,113,0.16);border:1px solid var(--green);color:var(--green);
+  padding:2px 7px;font-size:.7rem;font-weight:800;text-transform:uppercase;flex-shrink:0;
+}
+
+.odds-main-row{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:center;
+}
+.odds-teams{display:flex;flex-direction:column;gap:8px;min-width:0}
+.odds-team-row{display:flex;align-items:center;gap:8px;min-width:0}
+.odds-team-logo{width:22px;height:22px;object-fit:contain;flex-shrink:0}
+.odds-team-fallback{
+  width:22px;height:22px;background:#242424;border:1px solid #383838;color:#ddd;
+  font-size:.72rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.odds-team-name{
+  font-size:.88rem;font-weight:700;color:var(--text);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+
+.odds-best-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.odds-col-box{
+  background:#090909;border:1px solid var(--line);padding:6px 4px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;
+}
+.odds-col-label{font-size:.68rem;font-weight:700;color:var(--muted);text-transform:uppercase}
+.odds-best-val{font-size:.98rem;font-weight:900;color:#fff;line-height:1.1}
+.odds-bk-logo{height:22px;max-width:64px;width:auto;object-fit:contain;display:block}
+.odds-bk-text{font-size:.68rem;color:#bbb;font-weight:700;line-height:1.1;word-break:break-word}
+
+.odds-expand{
+  display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);
+  overflow-x:auto;
+}
+.odds-card.expanded .odds-expand{display:block}
+
+.odds-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.odds-table th,.odds-table td{
+  padding:8px 6px;border-bottom:1px solid #1b1b1b;text-align:center;
+}
+.odds-table th{color:var(--muted);font-size:.72rem;text-transform:uppercase;font-weight:700}
+.odds-table td:first-child,.odds-table th:first-child{text-align:left}
+.odds-table td.best-price{
+  color:var(--green);font-weight:800;background:rgba(47,191,113,0.12);
+}
+
+.odds-empty,.odds-error{
+  background:var(--panel);border:1px solid var(--line);padding:20px;text-align:center;font-size:.88rem;
+}
+.odds-error{border-color:var(--red);color:#ff7b7b}
+
+/* Tidy modal layout on small screens */
+.pay-modal .pay-header{margin-bottom:14px}
+.pay-modal .pay-input-group{margin-bottom:12px}
+.pay-modal .pay-cta{margin-top:6px}
+@media(max-width:600px){
+  .odds-main-row{grid-template-columns:1fr;gap:10px}
+  .odds-card{padding:12px}
+  .pay-modal{padding:20px 14px 16px}
+  .pay-modal .pay-header h2{font-size:1.2rem}
+  .pay-modal .pay-input-group input,.pay-modal .pay-input-group select{padding:11px;font-size:.92rem}
+}
 </style>
 </head>
 <body>
@@ -268,7 +388,34 @@ footer a:hover{color:var(--red)}
     <p>Premium picks delivered instantly via SMS. Choose your package below and start winning today.</p>
     <div class="cta-row">
       <a href="#pricing" class="btn btn-red">Choose Package</a>
+      <a href="#odds" class="btn btn-outline">Compare Odds</a>
     </div>
+  </div>
+</div></section>
+
+<!-- LIVE ODDS COMPARISON -->
+<section class="sec" id="odds"><div class="wrap">
+  <div class="section-head">
+    <div class="eyebrow">Market Tracker</div>
+    <h2>Live Odds Comparison</h2>
+    <p>Compare match prices across bookmakers. Tap any match to view full odds.</p>
+  </div>
+
+  <div class="odds-notice" role="status" aria-live="polite">
+    <i class="fa-solid fa-triangle-exclamation odds-notice-icon" aria-hidden="true"></i>
+    <div class="odds-marquee">
+      <span class="odds-marquee-track">Odds are collected from Kenyan and other African sources and can differ from Uganda prices. Not 100% accurate. Always confirm on the bookmaker's site before betting.</span>
+    </div>
+  </div>
+
+  <div class="odds-meta-bar">
+    <span id="oddsUpdatedText">Updating odds...</span>
+    <span id="oddsStaleNote" class="odds-stale-note hidden">Odds may be out of date</span>
+  </div>
+
+  <div id="oddsContainer" class="odds-list">
+    <div class="skeleton" style="height:120px;"></div>
+    <div class="skeleton" style="height:120px;"></div>
   </div>
 </div></section>
 
@@ -710,6 +857,8 @@ document.querySelectorAll('[data-open-pay]').forEach(el => {
 payClose.addEventListener('click', () => {
   payModal.classList.remove('show');
   document.body.style.overflow = '';
+  try { sessionStorage.setItem('payModalDismissed', '1'); } catch (_) {}
+  maybeShowCookieBanner();
 });
 
 // Update amount when dropdown changes
@@ -830,12 +979,275 @@ checkPendingPassOrder();
    COOKIE BANNER
    ========================================================= */
 const banner = document.getElementById('cookieBanner');
-if (banner && !localStorage.getItem('cookieConsent')) banner.classList.add('show');
+function maybeShowCookieBanner() {
+  if (banner && !localStorage.getItem('cookieConsent')) {
+    banner.classList.add('show');
+  }
+}
 const acceptCookie = document.getElementById('acceptCookie');
 if (acceptCookie) acceptCookie.addEventListener('click', () => { localStorage.setItem('cookieConsent','accepted'); banner.classList.remove('show'); });
 const rejectCookie = document.getElementById('rejectCookie');
 if (rejectCookie) rejectCookie.addEventListener('click', () => { localStorage.setItem('cookieConsent','rejected'); banner.classList.remove('show'); });
 
+
+/* =========================================================
+   AUTO-OPEN PAYMENT POP-UP ON ARRIVAL (0.8s)
+   ========================================================= */
+(function initArrivalPopup() {
+  const params = new URLSearchParams(window.location.search);
+  const hasPassOrder = params.has('pass_order');
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem('payModalDismissed') === '1'; } catch (_) {}
+
+  if (hasPassOrder || dismissed) {
+    maybeShowCookieBanner();
+    return;
+  }
+
+  setTimeout(() => {
+    if (!payModal) return;
+    payPackageSelect.value = 'odd2';
+    updatePayAmount();
+    setPayState('pay');
+    payModal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }, 800);
+})();
+
+
+/* =========================================================
+   LIVE ODDS COMPARISON (#odds)
+   ========================================================= */
+const ODDS_API_URL = 'https://odds-compare.kakoozaronald71.workers.dev/api/matches';
+const BOOK_LOGO_BASE = '/';
+
+const oddsContainer = document.getElementById('oddsContainer');
+const oddsUpdatedText = document.getElementById('oddsUpdatedText');
+const oddsStaleNote = document.getElementById('oddsStaleNote');
+const expandedMatchIds = new Set();
+
+function formatBookmakerLogoFile(name) {
+  const clean = String(name || '').trim();
+  if (!clean) return '';
+  const formatted = clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
+  return BOOK_LOGO_BASE + formatted + '.jpg';
+}
+
+function renderBookmakerLogo(name) {
+  const safeName = escapeHtml(name || 'Bookmaker');
+  const src = formatBookmakerLogoFile(name);
+  if (!src) return `<span class="odds-bk-text">${safeName}</span>`;
+  return `<img src="${escapeHtml(src)}" alt="${safeName}" class="odds-bk-logo" loading="lazy" onerror="this.outerHTML='<span class=\\'odds-bk-text\\'>${safeName}</span>'">`;
+}
+
+function renderTeamLogo(logoUrl, teamName) {
+  const initial = escapeHtml((String(teamName || '?').trim().charAt(0) || '?').toUpperCase());
+  if (!logoUrl) {
+    return `<span class="odds-team-fallback" aria-hidden="true">${initial}</span>`;
+  }
+  return `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(teamName || 'Team')}" class="odds-team-logo" loading="lazy" onerror="this.outerHTML='<span class=\\'odds-team-fallback\\' aria-hidden=\\'true\\'>${initial}</span>'">`;
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatKampalaKickoff(isoStr) {
+  const d = new Date(isoStr);
+  if (Number.isNaN(d.getTime())) return '';
+
+  const tz = 'Africa/Kampala';
+  const nowParts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(new Date());
+  const matchParts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(d);
+
+  const nowYmd = `${nowParts.find(p => p.type === 'year')?.value}-${nowParts.find(p => p.type === 'month')?.value}-${nowParts.find(p => p.type === 'day')?.value}`;
+  const matchYmd = `${matchParts.find(p => p.type === 'year')?.value}-${matchParts.find(p => p.type === 'month')?.value}-${matchParts.find(p => p.type === 'day')?.value}`;
+
+  const timeStr = new Intl.DateTimeFormat('en-GB', {
+    timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false
+  }).format(d);
+
+  if (nowYmd === matchYmd) {
+    return `Today ${timeStr}`;
+  }
+  const dayLabel = new Intl.DateTimeFormat('en-GB', {
+    timeZone: tz, day: '2-digit', month: 'short'
+  }).format(d);
+  return `${dayLabel} ${timeStr}`;
+}
+
+function renderOddsCard(match) {
+  const id = String(match.id ?? `${match.home}-${match.away}-${match.kickoff}`);
+  const isExpanded = expandedMatchIds.has(id);
+  const kickoffLabel = formatKampalaKickoff(match.kickoff);
+  const leagueLabel = match.league || 'Match';
+  const headerText = kickoffLabel ? `${kickoffLabel} | ${leagueLabel}` : leagueLabel;
+
+  const arbVal = match.arb_percent;
+  const arbBadge = (arbVal !== null && arbVal !== undefined && !Number.isNaN(Number(arbVal)))
+    ? `<span class="odds-arb-badge">SURE BET +${escapeHtml(arbVal)}%</span>`
+    : '';
+
+  const bestH = match.best?.h || {};
+  const bestD = match.best?.d || {};
+  const bestA = match.best?.a || {};
+
+  const bkH = Array.isArray(bestH.bookmakers) && bestH.bookmakers.length ? bestH.bookmakers[0] : '';
+  const bkD = Array.isArray(bestD.bookmakers) && bestD.bookmakers.length ? bestD.bookmakers[0] : '';
+  const bkA = Array.isArray(bestA.bookmakers) && bestA.bookmakers.length ? bestA.bookmakers[0] : '';
+
+  const rows = Array.isArray(match.odds) ? match.odds : [];
+  const tableRowsHtml = rows.map(row => {
+    const hBest = Boolean(row.best?.h);
+    const dBest = Boolean(row.best?.d);
+    const aBest = Boolean(row.best?.a);
+    return `
+      <tr>
+        <td>${renderBookmakerLogo(row.bookmaker)}</td>
+        <td class="${hBest ? 'best-price' : ''}">${row.h != null ? escapeHtml(row.h) : '-'}</td>
+        <td class="${dBest ? 'best-price' : ''}">${row.d != null ? escapeHtml(row.d) : '-'}</td>
+        <td class="${aBest ? 'best-price' : ''}">${row.a != null ? escapeHtml(row.a) : '-'}</td>
+      </tr>
+    `;
+  }).join('');
+
+  return `
+    <article class="odds-card ${isExpanded ? 'expanded' : ''}" data-match-id="${escapeHtml(id)}">
+      <div class="odds-card-top">
+        <span class="odds-card-meta">${escapeHtml(headerText)}</span>
+        ${arbBadge}
+      </div>
+
+      <div class="odds-main-row">
+        <div class="odds-teams">
+          <div class="odds-team-row">
+            ${renderTeamLogo(match.home_logo, match.home)}
+            <span class="odds-team-name">${escapeHtml(match.home)}</span>
+          </div>
+          <div class="odds-team-row">
+            ${renderTeamLogo(match.away_logo, match.away)}
+            <span class="odds-team-name">${escapeHtml(match.away)}</span>
+          </div>
+        </div>
+
+        <div class="odds-best-cols">
+          <div class="odds-col-box">
+            <span class="odds-col-label">1</span>
+            <span class="odds-best-val">${bestH.odds != null ? escapeHtml(bestH.odds) : '-'}</span>
+            ${renderBookmakerLogo(bkH)}
+          </div>
+          <div class="odds-col-box">
+            <span class="odds-col-label">X</span>
+            <span class="odds-best-val">${bestD.odds != null ? escapeHtml(bestD.odds) : '-'}</span>
+            ${renderBookmakerLogo(bkD)}
+          </div>
+          <div class="odds-col-box">
+            <span class="odds-col-label">2</span>
+            <span class="odds-best-val">${bestA.odds != null ? escapeHtml(bestA.odds) : '-'}</span>
+            ${renderBookmakerLogo(bkA)}
+          </div>
+        </div>
+      </div>
+
+      <div class="odds-expand">
+        <table class="odds-table">
+          <thead>
+            <tr>
+              <th>Bookmaker</th>
+              <th>1</th>
+              <th>X</th>
+              <th>2</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${tableRowsHtml || '<tr><td colspan="4">No bookmaker odds available.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    </article>
+  `;
+}
+
+function renderOddsError() {
+  oddsContainer.innerHTML = `
+    <div class="odds-error">
+      <p style="margin-bottom:10px;">Could not load live odds right now.</p>
+      <button type="button" class="btn btn-outline" id="oddsRetryBtn">Retry</button>
+    </div>
+  `;
+  const retryBtn = document.getElementById('oddsRetryBtn');
+  if (retryBtn) retryBtn.addEventListener('click', () => loadLiveOdds(true));
+}
+
+async function loadLiveOdds(showSkeleton = false) {
+  if (!oddsContainer) return;
+  if (showSkeleton) {
+    oddsContainer.innerHTML = `
+      <div class="skeleton" style="height:120px;"></div>
+      <div class="skeleton" style="height:120px;"></div>
+    `;
+  }
+
+  try {
+    const res = await fetch(ODDS_API_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+
+    const mins = data.age_minutes != null ? Number(data.age_minutes) : 0;
+    if (oddsUpdatedText) {
+      oddsUpdatedText.textContent = `Updated ${Number.isFinite(mins) ? mins : 0} min ago`;
+    }
+    if (oddsStaleNote) {
+      if (data.stale === true) oddsStaleNote.classList.remove('hidden');
+      else oddsStaleNote.classList.add('hidden');
+    }
+
+    const nowMs = Date.now();
+    const rawMatches = Array.isArray(data.matches) ? data.matches : [];
+    const upcoming = rawMatches
+      .filter(m => {
+        const t = new Date(m.kickoff).getTime();
+        return Number.isFinite(t) && t > nowMs;
+      })
+      .sort((a, b) => new Date(a.kickoff).getTime() - new Date(b.kickoff).getTime());
+
+    if (data.count === 0 || upcoming.length === 0) {
+      oddsContainer.innerHTML = `
+        <div class="odds-empty">No matches right now. Odds refresh during the day, check back soon.</div>
+      `;
+      return;
+    }
+
+    oddsContainer.innerHTML = upcoming.map(renderOddsCard).join('');
+  } catch (_) {
+    renderOddsError();
+  }
+}
+
+if (oddsContainer) {
+  oddsContainer.addEventListener('click', (e) => {
+    const card = e.target.closest('.odds-card');
+    if (!card) return;
+    const id = card.dataset.matchId;
+    card.classList.toggle('expanded');
+    if (id) {
+      if (card.classList.contains('expanded')) expandedMatchIds.add(id);
+      else expandedMatchIds.delete(id);
+    }
+  });
+
+  loadLiveOdds(true);
+  setInterval(() => loadLiveOdds(false), 60000);
+}
 </script>
 </body>
- </html>
+  </html>
