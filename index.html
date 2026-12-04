@@ -110,7 +110,7 @@ section.sec{padding:36px 0;border-bottom:1px solid var(--line)}
   border:1px solid #481515;padding:24px 20px;
   position:relative;overflow:hidden;
 }
-.vip-grid-options{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.vip-grid-options{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
 .vip-tier-card{
   background:#080808;border:1px solid #282828;padding:20px;
   display:flex;flex-direction:column;justify-content:space-between;
@@ -233,9 +233,6 @@ footer a:hover{color:var(--red)}
 .old-pass-resend-box { max-width: 400px; margin: 20px auto; padding: 20px; background: #0d0d0d; border: 1px solid var(--line); }
 .old-pass-resend-box h3 { font-size: 1rem; color: #aaa; margin-bottom: 10px; text-transform: uppercase; }
 
-@media(max-width:850px){
-  .vip-grid-options{grid-template-columns:1fr}
-}
 @media(max-width:480px){
   .wrap{padding:0 14px}
   .pay-modal{padding:20px 14px 16px}
@@ -291,6 +288,22 @@ footer a:hover{color:var(--red)}
 .odds-switch-wrap{
   display:flex;flex-direction:column;gap:8px;margin-bottom:14px;max-width:100%;
 }
+.odds-sport-row{
+  display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;max-width:100%;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+}
+.odds-sport-btn{
+  flex:0 0 auto;background:#141414;border:1px solid #2b2b2b;color:#bbb;
+  padding:7px 14px;cursor:pointer;font-family:var(--font-display);font-weight:800;
+  text-transform:uppercase;font-size:.76rem;letter-spacing:.04em;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:7px;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.odds-sport-btn:hover{border-color:#444;color:#fff}
+.odds-sport-btn.active{
+  background:var(--red);border-color:var(--red);color:#fff;
+}
+
 .odds-market-row,.odds-line-row{
   display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;max-width:100%;
   -webkit-overflow-scrolling:touch;scrollbar-width:thin;
@@ -442,7 +455,7 @@ footer a:hover{color:var(--red)}
     <span id="oddsStaleNote" class="odds-stale-note hidden">Odds may be out of date</span>
   </div>
 
-  <div id="oddsMarketSwitch" class="odds-switch-wrap hidden"></div>
+  <div id="oddsMarketSwitch" class="odds-switch-wrap"></div>
 
   <div id="oddsContainer" class="odds-list">
     <div class="skeleton" style="height:120px;"></div>
@@ -464,57 +477,6 @@ footer a:hover{color:var(--red)}
     <h2 style="font-size:24px;margin:6px 0 14px">Choose your ticket package</h2>
 
     <div class="vip-grid-options">
-      <!-- Odd 2 -->
-      <div class="vip-tier-card">
-        <div>
-          <div style="display:flex;align-items:center;gap:8px;color:var(--red);font-weight:800;font-size:.95rem;margin-bottom:4px;">
-            <i class="fa-solid fa-2"></i> ODD 2
-          </div>
-          <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;margin-bottom:2px;" class="price-odd2">UGX 20,000</div>
-          <div style="color:#888;font-size:.72rem;text-transform:uppercase;margin-bottom:6px;">Valid for 30 days</div>
-          <p style="color:#aaaaaa;font-size:.82rem;line-height:1.4;margin-bottom:12px;">Get high-probability 2-leg accumulators.</p>
-          <div class="ticks-grid">
-            <div class="tick"><i class="fa-solid fa-check"></i>Max 3 matches per ticket</div>
-            <div class="tick"><i class="fa-solid fa-check"></i>Instant delivery via SMS</div>
-          </div>
-        </div>
-        <button type="button" data-open-pay data-package="odd2" class="btn btn-red" style="width:100%">Select Odd 2</button>
-      </div>
-
-      <!-- Odd 3 -->
-      <div class="vip-tier-card">
-        <div>
-          <div style="display:flex;align-items:center;gap:8px;color:var(--red);font-weight:800;font-size:.95rem;margin-bottom:4px;">
-            <i class="fa-solid fa-3"></i> ODD 3
-          </div>
-          <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;margin-bottom:2px;" class="price-odd3">UGX 25,000</div>
-          <div style="color:#888;font-size:.72rem;text-transform:uppercase;margin-bottom:6px;">Valid for 30 days</div>
-          <p style="color:#aaaaaa;font-size:.82rem;line-height:1.4;margin-bottom:12px;">Get balanced 3-leg accumulators.</p>
-          <div class="ticks-grid">
-            <div class="tick"><i class="fa-solid fa-check"></i>Max 4 matches per ticket</div>
-            <div class="tick"><i class="fa-solid fa-check"></i>Instant delivery via SMS</div>
-          </div>
-        </div>
-        <button type="button" data-open-pay data-package="odd3" class="btn btn-red" style="width:100%">Select Odd 3</button>
-      </div>
-
-      <!-- Odd 5 -->
-      <div class="vip-tier-card">
-        <div>
-          <div style="display:flex;align-items:center;gap:8px;color:var(--red);font-weight:800;font-size:.95rem;margin-bottom:4px;">
-            <i class="fa-solid fa-5"></i> ODD 5
-          </div>
-          <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;margin-bottom:2px;" class="price-odd5">UGX 30,000</div>
-          <div style="color:#888;font-size:.72rem;text-transform:uppercase;margin-bottom:6px;">Valid for 30 days</div>
-          <p style="color:#aaaaaa;font-size:.82rem;line-height:1.4;margin-bottom:12px;">Get high-return 5-leg accumulators.</p>
-          <div class="ticks-grid">
-            <div class="tick"><i class="fa-solid fa-check"></i>Max 5 matches per ticket</div>
-            <div class="tick"><i class="fa-solid fa-check"></i>Instant delivery via SMS</div>
-          </div>
-        </div>
-        <button type="button" data-open-pay data-package="odd5" class="btn btn-red" style="width:100%">Select Odd 5</button>
-      </div>
-
       <!-- All Access -->
       <div class="vip-tier-card" style="border-color:var(--red);">
         <div>
@@ -524,16 +486,16 @@ footer a:hover{color:var(--red)}
           
           <div class="toggle-wrap">
             <div class="toggle-bg">
-              <button class="toggle-btn active" id="btnDaily">Daily</button>
-              <button class="toggle-btn" id="btnMonthly">Monthly</button>
+              <button class="toggle-btn active" id="btnDaily" type="button">Daily</button>
+              <button class="toggle-btn" id="btnMonthly" type="button">Monthly</button>
             </div>
           </div>
 
           <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;margin-bottom:2px;" id="allAccessPrice">UGX 3,000</div>
           <div style="color:#888;font-size:.72rem;text-transform:uppercase;margin-bottom:6px;" id="allAccessDuration">Valid for 24 hours</div>
-          <p style="color:#aaaaaa;font-size:.82rem;line-height:1.4;margin-bottom:12px;">Unlock everything. Odd 2, Odd 3, and Odd 5 tickets.</p>
+          <p style="color:#aaaaaa;font-size:.82rem;line-height:1.4;margin-bottom:12px;">Unlock full VIP ticket access and daily selections.</p>
           <div class="ticks-grid">
-            <div class="tick"><i class="fa-solid fa-check"></i>All VIP Groups Unlocked</div>
+            <div class="tick"><i class="fa-solid fa-check"></i>Full VIP Ticket Access</div>
             <div class="tick"><i class="fa-solid fa-check"></i>Instant delivery via SMS</div>
           </div>
         </div>
@@ -549,24 +511,20 @@ footer a:hover{color:var(--red)}
   
   <div class="calendar-wrap">
     <div class="cal-tabs">
-      <button class="cal-tab active" data-group="odd2">Odd 2</button>
-      <button class="cal-tab" data-group="odd3">Odd 3</button>
-      <button class="cal-tab" data-group="odd5">Odd 5</button>
+      <button class="cal-tab active" data-group="vip" type="button">VIP Tickets</button>
     </div>
     
     <div class="cal-header">
-      <button class="cal-nav-btn" id="calPrev"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="cal-nav-btn" id="calPrev" type="button" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
       <div class="cal-month-title" id="calMonth">Loading...</div>
-      <button class="cal-nav-btn" id="calNext"><i class="fa-solid fa-chevron-right"></i></button>
+      <button class="cal-nav-btn" id="calNext" type="button" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
     </div>
     
     <div class="cal-grid" id="calGrid">
-      <!-- JS injected -->
       <div class="skeleton" style="height:200px;grid-column:1/-1;"></div>
     </div>
     
     <div class="cal-totals" id="calTotals">
-      <!-- JS injected -->
     </div>
   </div>
 </div></section>
@@ -576,7 +534,7 @@ footer a:hover{color:var(--red)}
 <!-- PAYMENT MODAL (KEPT, UPDATED FOR VIP) -->
 <div class="pay-modal-overlay" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
   <div class="pay-modal">
-    <button class="pay-close" id="payClose" aria-label="Close">
+    <button class="pay-close" id="payClose" aria-label="Close" type="button">
       <i class="fa-solid fa-xmark"></i>
     </button>
 
@@ -591,11 +549,8 @@ footer a:hover{color:var(--red)}
       <div class="pay-input-group">
         <label for="payPackage">Select Package</label>
         <select id="payPackage">
-          <option value="odd2">Odd 2 - UGX 20,000 (30 days)</option>
-          <option value="odd3">Odd 3 - UGX 25,000 (30 days)</option>
-          <option value="odd5">Odd 5 - UGX 30,000 (30 days)</option>
           <option value="daily">All Access Daily - UGX 3,000 (24 hours)</option>
-          <option value="monthly">All Access Monthly - UGX 50,000 (30 days)</option>
+          <option value="monthly">All Access Monthly - UGX 40,000 (30 days)</option>
         </select>
       </div>
 
@@ -606,7 +561,7 @@ footer a:hover{color:var(--red)}
       </div>
 
       <button class="btn btn-red pay-cta" id="payBtn" type="button">
-        Pay <span id="payBtnAmount">UGX 20,000</span> Now
+        Pay <span id="payBtnAmount">UGX 3,000</span> Now
       </button>
 
       <div id="payAlert" class="pay-alert hidden"></div>
@@ -649,8 +604,8 @@ footer a:hover{color:var(--red)}
   <div class="cookie-header"><img src="/cookie.png" alt=""><h3>We value your privacy</h3></div>
   <div class="cookie-text">We use cookies to remember your sign-in and preferences. See our <a href="/terms-policy.html" style="color:#fff">terms &amp; policy</a>.</div>
   <div class="cookie-actions">
-    <button id="acceptCookie" class="btn btn-red">Accept</button>
-    <button id="rejectCookie" class="btn btn-outline">Reject</button>
+    <button id="acceptCookie" class="btn btn-red" type="button">Accept</button>
+    <button id="rejectCookie" class="btn btn-outline" type="button">Reject</button>
   </div>
 </div>
 
@@ -731,7 +686,7 @@ document.getElementById('oldResendForm').addEventListener('submit', async (e) =>
 /* =========================================================
    CALENDAR LOGIC (VIP)
    ========================================================= */
-let calGroup = 'odd2';
+let calGroup = 'vip';
 let calDate = new Date();
 let calData = {};
 
@@ -779,19 +734,17 @@ async function loadResults() {
 }
 
 function renderCalendar(year, month, totals) {
-  const firstDay = new Date(year, month - 1, 1).getDay(); // 0 = Sun, 1 = Mon
+  const firstDay = new Date(year, month - 1, 1).getDay();
   const daysInMonth = new Date(year, month, 0).getDate();
   
   let html = '';
   const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   dayNames.forEach(d => html += `<div class="cal-day-name">${d}</div>`);
   
-  // Empty slots before 1st
   for (let i = 0; i < firstDay; i++) {
     html += `<div class="cal-day empty"></div>`;
   }
   
-  // Days
   for (let i = 1; i <= daysInMonth; i++) {
     const dayStr = String(i).padStart(2, '0');
     const dateStr = `${year}-${month}-${dayStr}`;
@@ -836,11 +789,8 @@ const payAlert = document.getElementById('payAlert');
 const payBtnAmount = document.getElementById('payBtnAmount');
 
 const PRICES = {
-  odd2: 20000,
-  odd3: 25000,
-  odd5: 30000,
   daily: 3000,
-  monthly: 50000
+  monthly: 40000
 };
 
 // All Access toggle logic
@@ -865,7 +815,7 @@ btnMonthly.addEventListener('click', () => {
   allAccessMode = 'monthly';
   btnMonthly.classList.add('active');
   btnDaily.classList.remove('active');
-  allAccessPrice.textContent = 'UGX 50,000';
+  allAccessPrice.textContent = 'UGX 40,000';
   allAccessDuration.textContent = 'Valid for 30 days';
   btnAllAccess.textContent = 'Select Monthly';
   btnAllAccess.dataset.package = 'monthly';
@@ -875,7 +825,7 @@ btnMonthly.addEventListener('click', () => {
 document.querySelectorAll('[data-open-pay]').forEach(el => {
   el.addEventListener('click', (e) => {
     e.preventDefault();
-    const pkg = el.dataset.package || 'odd2';
+    const pkg = el.dataset.package || 'daily';
     payPackageSelect.value = pkg;
     updatePayAmount();
     setPayState('pay');
@@ -892,7 +842,6 @@ payClose.addEventListener('click', () => {
   maybeShowCookieBanner();
 });
 
-// Update amount when dropdown changes
 payPackageSelect.addEventListener('change', updatePayAmount);
 
 function updatePayAmount() {
@@ -1037,7 +986,7 @@ if (rejectCookie) rejectCookie.addEventListener('click', () => { localStorage.se
 
   setTimeout(() => {
     if (!payModal) return;
-    payPackageSelect.value = 'odd2';
+    payPackageSelect.value = 'daily';
     updatePayAmount();
     setPayState('pay');
     payModal.classList.add('show');
@@ -1059,13 +1008,19 @@ const oddsMarketSwitch = document.getElementById('oddsMarketSwitch');
 const expandedMatchIds = new Set();
 
 const OU_LINES = ['1.5', '2.5', '3.5', '4.5'];
+const SPORT_STORAGE_KEY = 'oddsSelectedSport';
 const MARKET_STORAGE_KEY = 'oddsSelectedMarket';
 const LINE_STORAGE_KEY = 'oddsSelectedOuLine';
 
 function readStoredMarketState() {
+  let sport = 'football';
   let market = '1x2';
   let line = '2.5';
   try {
+    const savedS = sessionStorage.getItem(SPORT_STORAGE_KEY);
+    if (savedS === 'football' || savedS === 'netball') {
+      sport = savedS;
+    }
     const savedM = sessionStorage.getItem(MARKET_STORAGE_KEY);
     if (savedM === '1x2' || savedM === 'ou' || savedM === 'btts' || savedM === 'dc') {
       market = savedM;
@@ -1075,19 +1030,29 @@ function readStoredMarketState() {
       line = savedL;
     }
   } catch (_) {}
-  return { market, line };
+  return { sport, market, line };
 }
 
 const initialMarketState = readStoredMarketState();
+let selectedSport = initialMarketState.sport;
 let selectedMarket = initialMarketState.market;
 let selectedOuLine = initialMarketState.line;
+let allUpcomingMatches = [];
 let latestUpcomingMatches = [];
+let latestApiMeta = { age_minutes: 0, stale: false };
 
 function saveMarketState() {
   try {
+    sessionStorage.setItem(SPORT_STORAGE_KEY, selectedSport);
     sessionStorage.setItem(MARKET_STORAGE_KEY, selectedMarket);
     sessionStorage.setItem(LINE_STORAGE_KEY, selectedOuLine);
   } catch (_) {}
+}
+
+function normalizeSport(match) {
+  const raw = String(match?.sport || match?.category || '').trim().toLowerCase();
+  if (raw === 'netball' || raw.includes('netball')) return 'netball';
+  return 'football';
 }
 
 function formatBookmakerLogoFile(name) {
@@ -1201,19 +1166,28 @@ function renderMarketSwitch(matches) {
   if (!oddsMarketSwitch) return;
   const { availableMarkets, availableLines } = syncMarketAndLineSelection(matches);
 
-  if (!Array.isArray(matches) || matches.length === 0 || availableMarkets.length <= 1) {
-    oddsMarketSwitch.innerHTML = '';
-    oddsMarketSwitch.classList.add('hidden');
-    return;
+  const sportSwitchHtml = `
+    <div class="odds-sport-row" role="group" aria-label="Sport">
+      <button type="button" class="odds-sport-btn ${selectedSport === 'football' ? 'active' : ''}" data-sport="football" aria-pressed="${selectedSport === 'football' ? 'true' : 'false'}">
+        <i class="fa-solid fa-futbol" aria-hidden="true"></i> Football
+      </button>
+      <button type="button" class="odds-sport-btn ${selectedSport === 'netball' ? 'active' : ''}" data-sport="netball" aria-pressed="${selectedSport === 'netball' ? 'true' : 'false'}">
+        <i class="fa-solid fa-basketball" aria-hidden="true"></i> Netball
+      </button>
+    </div>
+  `;
+
+  let marketRowHtml = '';
+  if (Array.isArray(matches) && matches.length > 0 && availableMarkets.length > 1) {
+    const marketButtonsHtml = availableMarkets.map(m => {
+      const active = selectedMarket === m.key;
+      return `<button type="button" class="odds-market-btn ${active ? 'active' : ''}" data-market="${escapeHtml(m.key)}" aria-pressed="${active ? 'true' : 'false'}">${escapeHtml(m.label)}</button>`;
+    }).join('');
+    marketRowHtml = `<div class="odds-market-row" role="group" aria-label="Odds market">${marketButtonsHtml}</div>`;
   }
 
-  const marketButtonsHtml = availableMarkets.map(m => {
-    const active = selectedMarket === m.key;
-    return `<button type="button" class="odds-market-btn ${active ? 'active' : ''}" data-market="${escapeHtml(m.key)}" aria-pressed="${active ? 'true' : 'false'}">${escapeHtml(m.label)}</button>`;
-  }).join('');
-
   let lineRowHtml = '';
-  if (selectedMarket === 'ou' && availableLines.length > 0) {
+  if (Array.isArray(matches) && matches.length > 0 && selectedMarket === 'ou' && availableLines.length > 0) {
     const lineButtonsHtml = availableLines.map(line => {
       const active = selectedOuLine === line;
       return `<button type="button" class="odds-line-btn ${active ? 'active' : ''}" data-line="${escapeHtml(line)}" aria-pressed="${active ? 'true' : 'false'}">${escapeHtml(line)}</button>`;
@@ -1221,10 +1195,7 @@ function renderMarketSwitch(matches) {
     lineRowHtml = `<div class="odds-line-row" role="group" aria-label="Over/Under line">${lineButtonsHtml}</div>`;
   }
 
-  oddsMarketSwitch.innerHTML = `
-    <div class="odds-market-row" role="group" aria-label="Odds market">${marketButtonsHtml}</div>
-    ${lineRowHtml}
-  `;
+  oddsMarketSwitch.innerHTML = `${sportSwitchHtml}${marketRowHtml}${lineRowHtml}`;
   oddsMarketSwitch.classList.remove('hidden');
 }
 
@@ -1357,7 +1328,7 @@ function getMarketView(match) {
         <tr>
           <td>${renderBookmakerLogo(row?.bookmaker)}</td>
           <td class="${x1Best ? 'best-price' : ''}">${row?.x1 != null ? escapeHtml(row.x1) : '-'}</td>
-          <td class="${x12Best ? 'best-price' : ''}">${row?.x12 != null ? escapeHtml(row.x12) : '-'}</td>
+          <td class="${x12Best ? 'best-price' : ''}">${row?.x12 != null ? escapeHtml(row.x1) : '-'}</td>
           <td class="${x2Best ? 'best-price' : ''}">${row?.x2 != null ? escapeHtml(row.x2) : '-'}</td>
         </tr>
       `;
@@ -1372,7 +1343,6 @@ function getMarketView(match) {
     };
   }
 
-  // Default 1X2
   const bestH = match?.best?.h || {};
   const bestD = match?.best?.d || {};
   const bestA = match?.best?.a || {};
@@ -1493,17 +1463,25 @@ function renderOddsCard(match) {
   `;
 }
 
-function rerenderMatchesList() {
+function applySportAndRender() {
   if (!oddsContainer) return;
-  renderMarketSwitch(latestUpcomingMatches);
-  oddsContainer.innerHTML = latestUpcomingMatches.map(renderOddsCard).join('');
+  const filtered = allUpcomingMatches.filter(m => normalizeSport(m) === selectedSport);
+  latestUpcomingMatches = filtered;
+  renderMarketSwitch(filtered);
+
+  if (filtered.length === 0) {
+    const sportLabel = selectedSport === 'netball' ? 'netball' : 'football';
+    oddsContainer.innerHTML = `
+      <div class="odds-empty">No ${escapeHtml(sportLabel)} matches right now. Odds refresh during the day, check back soon.</div>
+    `;
+    return;
+  }
+
+  oddsContainer.innerHTML = filtered.map(renderOddsCard).join('');
 }
 
 function renderOddsError() {
-  if (oddsMarketSwitch) {
-    oddsMarketSwitch.innerHTML = '';
-    oddsMarketSwitch.classList.add('hidden');
-  }
+  renderMarketSwitch([]);
   oddsContainer.innerHTML = `
     <div class="odds-error">
       <p style="margin-bottom:10px;">Could not load live odds right now.</p>
@@ -1529,6 +1507,7 @@ async function loadLiveOdds(showSkeleton = false) {
     const data = await res.json();
 
     const mins = data.age_minutes != null ? Number(data.age_minutes) : 0;
+    latestApiMeta = { age_minutes: mins, stale: data.stale === true };
     if (oddsUpdatedText) {
       oddsUpdatedText.textContent = `Updated ${Number.isFinite(mins) ? mins : 0} min ago`;
     }
@@ -1546,17 +1525,8 @@ async function loadLiveOdds(showSkeleton = false) {
       })
       .sort((a, b) => new Date(a.kickoff).getTime() - new Date(b.kickoff).getTime());
 
-    latestUpcomingMatches = upcoming;
-
-    if (data.count === 0 || upcoming.length === 0) {
-      renderMarketSwitch([]);
-      oddsContainer.innerHTML = `
-        <div class="odds-empty">No matches right now. Odds refresh during the day, check back soon.</div>
-      `;
-      return;
-    }
-
-    rerenderMatchesList();
+    allUpcomingMatches = upcoming;
+    applySportAndRender();
   } catch (_) {
     renderOddsError();
   }
@@ -1564,6 +1534,19 @@ async function loadLiveOdds(showSkeleton = false) {
 
 if (oddsMarketSwitch) {
   oddsMarketSwitch.addEventListener('click', (e) => {
+    const sportBtn = e.target.closest('.odds-sport-btn');
+    if (sportBtn) {
+      e.stopPropagation();
+      const nextSport = sportBtn.dataset.sport;
+      if (nextSport && nextSport !== selectedSport) {
+        selectedSport = nextSport;
+        selectedMarket = '1x2';
+        saveMarketState();
+        applySportAndRender();
+      }
+      return;
+    }
+
     const marketBtn = e.target.closest('.odds-market-btn');
     if (marketBtn) {
       e.stopPropagation();
@@ -1577,7 +1560,7 @@ if (oddsMarketSwitch) {
           }
         }
         saveMarketState();
-        rerenderMatchesList();
+        applySportAndRender();
       }
       return;
     }
@@ -1589,7 +1572,7 @@ if (oddsMarketSwitch) {
       if (nextLine && nextLine !== selectedOuLine) {
         selectedOuLine = nextLine;
         saveMarketState();
-        rerenderMatchesList();
+        applySportAndRender();
       }
     }
   });
@@ -1612,4 +1595,4 @@ if (oddsContainer) {
 }
 </script>
 </body>
-  </html>
+</html>
