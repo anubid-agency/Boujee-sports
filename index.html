@@ -1018,7 +1018,7 @@ function readStoredMarketState() {
   let line = '2.5';
   try {
     const savedS = sessionStorage.getItem(SPORT_STORAGE_KEY);
-    if (savedS === 'football' || savedS === 'netball') {
+    if (savedS === 'football' || savedS === 'basketball') {
       sport = savedS;
     }
     const savedM = sessionStorage.getItem(MARKET_STORAGE_KEY);
@@ -1051,7 +1051,9 @@ function saveMarketState() {
 
 function normalizeSport(match) {
   const raw = String(match?.sport || match?.category || '').trim().toLowerCase();
-  if (raw === 'netball' || raw.includes('netball')) return 'netball';
+  if (raw === 'basketball' || raw.includes('basketball') || raw === 'bb' || raw === 'nba') {
+    return 'basketball';
+  }
   return 'football';
 }
 
@@ -1171,8 +1173,8 @@ function renderMarketSwitch(matches) {
       <button type="button" class="odds-sport-btn ${selectedSport === 'football' ? 'active' : ''}" data-sport="football" aria-pressed="${selectedSport === 'football' ? 'true' : 'false'}">
         <i class="fa-solid fa-futbol" aria-hidden="true"></i> Football
       </button>
-      <button type="button" class="odds-sport-btn ${selectedSport === 'netball' ? 'active' : ''}" data-sport="netball" aria-pressed="${selectedSport === 'netball' ? 'true' : 'false'}">
-        <i class="fa-solid fa-basketball" aria-hidden="true"></i> Netball
+      <button type="button" class="odds-sport-btn ${selectedSport === 'basketball' ? 'active' : ''}" data-sport="basketball" aria-pressed="${selectedSport === 'basketball' ? 'true' : 'false'}">
+        <i class="fa-solid fa-basketball" aria-hidden="true"></i> Basketball
       </button>
     </div>
   `;
@@ -1328,7 +1330,7 @@ function getMarketView(match) {
         <tr>
           <td>${renderBookmakerLogo(row?.bookmaker)}</td>
           <td class="${x1Best ? 'best-price' : ''}">${row?.x1 != null ? escapeHtml(row.x1) : '-'}</td>
-          <td class="${x12Best ? 'best-price' : ''}">${row?.x12 != null ? escapeHtml(row.x1) : '-'}</td>
+          <td class="${x12Best ? 'best-price' : ''}">${row?.x12 != null ? escapeHtml(row.x12) : '-'}</td>
           <td class="${x2Best ? 'best-price' : ''}">${row?.x2 != null ? escapeHtml(row.x2) : '-'}</td>
         </tr>
       `;
@@ -1470,7 +1472,7 @@ function applySportAndRender() {
   renderMarketSwitch(filtered);
 
   if (filtered.length === 0) {
-    const sportLabel = selectedSport === 'netball' ? 'netball' : 'football';
+    const sportLabel = selectedSport === 'basketball' ? 'basketball' : 'football';
     oddsContainer.innerHTML = `
       <div class="odds-empty">No ${escapeHtml(sportLabel)} matches right now. Odds refresh during the day, check back soon.</div>
     `;
