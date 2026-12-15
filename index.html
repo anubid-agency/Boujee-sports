@@ -956,6 +956,64 @@ checkPendingPassOrder();
 
 
 /* =========================================================
+   RETURNING VIP BUYER POLLER
+   ========================================================= */
+async function checkPendingVipOrder() {
+  const params = new URLSearchParams(window.location.search);
+  const orderId = params.get('vip_order');
+
+  if (!orderId) return;
+
+  // Open modal in verifying state immediately
+  setPayState('verify');
+  payModal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+
+  const maxAttempts = 60;
+  for (let i = 0; i < maxAttempts; i++) {
+    try {
+      const res = await fetch(VIP_API + '/status?order=' + encodeURIComponent(orderId));
+      const data = await res.json().catch(() => ({}));
+
+      if (data && data.status === 'paid') {
+        // The status endpoint might return the token under different keys.
+        // Adjust this line if your Worker uses a different field name.
+        const token = data.token || data.vip_token;
+        if (token) {
+          setPayState('done');
+          try { history.replaceState({}, '', '/'); } catch (_) {}
+          window.location.href = '/pass.html?token=' + encodeURIComponent(token);
+          return;
+        }
+      }
+
+      if (data && data.status === 'failed') {
+        setPayState('pay');
+        showPayAlert('Payment failed or was cancelled. Please try again.', 'err');
+        try { history.replaceState({}, '', '/'); } catch (_) {}
+        return;
+      }
+    } catch (_) {
+      // network error – keep polling
+    }
+    await new Promise(r => setTimeout(r, 2000));
+  }
+
+  // Timeout
+  setPayState('verify'); // keep verify UI visible but replace text
+  const verifyEl = document.querySelector('#payStateVerify .pay-verify');
+  if (verifyEl) {
+    verifyEl.innerHTML = `
+      <h3>Payment is taking longer than expected</h3>
+      <p>Your ticket link will arrive by SMS shortly. You can close this page.</p>
+    `;
+  }
+}
+
+checkPendingVipOrder();
+
+
+/* =========================================================
    COOKIE BANNER
    ========================================================= */
 const banner = document.getElementById('cookieBanner');
@@ -976,10 +1034,11 @@ if (rejectCookie) rejectCookie.addEventListener('click', () => { localStorage.se
 (function initArrivalPopup() {
   const params = new URLSearchParams(window.location.search);
   const hasPassOrder = params.has('pass_order');
+  const hasVipOrder = params.has('vip_order');
   let dismissed = false;
   try { dismissed = sessionStorage.getItem('payModalDismissed') === '1'; } catch (_) {}
 
-  if (hasPassOrder || dismissed) {
+  if (hasPassOrder || hasVipOrder || dismissed) {
     maybeShowCookieBanner();
     return;
   }
